@@ -1,11 +1,24 @@
 <main class="main-about-me">
-  <section class="about-me-container">
-    <div class="user-profile-card enter-animation">
-      <img
-        class="profile-avatar"
-        src="{{ githubUser()?.avatar_url }}"
-        alt="Perfil de la Unidad YoRHa"
-      />
+  <section class="about-me-container" animate.enter="enter-animation">
+    <div class="user-profile-card">
+      <div class="image-container">
+        @if (!githubUser()) {
+          <div class="spinner"></div>
+        }
+
+        @if (githubUser()) {
+          <img
+            ngSrc="{{ githubUser()?.avatar_url }}"
+            alt="Perfil de la Unidad YoRHa"
+            width="160"
+            height="160"
+            class="profile-avatar"
+            (load)="onImageLoad()"
+            draggable="false"
+            [ngClass]="{ 'is-loaded': isImageLoaded }"
+          />
+        }
+      </div>
       <div class="profile-info">
         <h1 class="profile-handle">@{{ githubUser()?.username }}</h1>
         <h4>{{ githubUser()?.name }}</h4>
@@ -19,8 +32,7 @@
         </a>
       </div>
     </div>
-
-    <div class="projects-section mission-log enter-animation">
+    <div class="projects-section mission-log">
       <h2>Mis proyectos 🏗️</h2>
       <div class="projects-grid">
         @for (project of projects; track project.id) {

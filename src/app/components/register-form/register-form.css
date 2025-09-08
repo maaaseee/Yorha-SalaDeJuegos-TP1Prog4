@@ -1,0 +1,132 @@
+:host {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 2.5rem;
+  gap: 10px;
+  box-sizing: border-box;
+  align-items: center;
+  text-align: center;
+  border: 2px solid var(--color-block);
+  background-color: var(--color-background);
+  color: var(--color-primary);
+}
+
+h2 {
+  width: 100%;
+  font-size: 1.9rem;
+  font-weight: normal;
+  border: solid #454138;
+  border-width: 0.1rem 0;
+  padding: 0.1rem 1rem;
+  color: #454138;
+  font-family: helvetica;
+  font-weight: normal;
+  letter-spacing: 0.03rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  width: 100%;
+}
+
+.input-group label {
+  display: inline-block;
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 1.1rem;
+  border: none;
+  outline: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  font-family: helvetica, sans-serif;
+  letter-spacing: 0.03rem;
+  font-weight: lighter;
+  color: #454138;
+  background-color: #dcd8c0;
+  transition: 300ms
+}
+
+.input-group input.ng-invalid.ng-touched {
+  outline: 1px solid #ff3333;;
+}
+
+.error-message {
+  margin-top: 2px;
+  color: #ff3333; /* Color para los errores */;
+  font-size: 0.8rem;
+  text-align: left;
+  width: 100%;
+}
+
+.submit-button {
+  margin-top: 1rem;
+  width: 100%;
+  font-size: 1.2rem;
+  font-family: monospace;
+  text-transform: uppercase;
+  padding: 12px 20px;
+  background-color: #b5af96;
+  color: var(--color-primary);
+  border: none;
+  cursor: pointer;
+  position: relative; /* Esencial para posicionar el pseudo-elemento */
+  overflow: hidden; /* Oculta cualquier parte del pseudo-elemento que se salga del botón */
+  z-index: 1; /* Asegura que el texto esté por encima del pseudo-elemento */
+}
+
+/* El pseudo-elemento que crea el efecto de relleno de color */
+.submit-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-block); /* El color con el que se llenará el botón */
+  transform: scaleX(0); /* Estado inicial: el pseudo-elemento no tiene ancho */
+  transform-origin: left; /* El origen de la transformación es el lado izquierdo */
+  transition: transform 0.3s ease-in-out; /* Transición para animar el cambio de ancho */
+  -webkit-transition-duration: 0.2s;
+  -moz-transition-duration: 0.2s;
+  -o-transition-duration: 0.2s;
+  -ms-transition-duration: 0.2s;
+  transition-duration: 0.2s;
+  z-index: -1; /* Mueve el pseudo-elemento por detrás del texto del botón */
+}
+
+/* Estado del botón al pasar el cursor (hover) */
+.submit-button:hover {
+  color: var(--color-background); /* Cambia el color del texto para el contraste */
+}
+
+.submit-button:hover::before {
+  transform: scaleX(1); /* Estado final: el pseudo-elemento tiene el 100% de ancho */
+}
+
+/* Estado del botón deshabilitado (disabled) */
+.submit-button:disabled {
+  border-color: var(--gray-400);
+  color: var(--gray-400);
+  cursor: not-allowed;
+  background-color: #b5af96;
+  transform: none;
+  box-shadow: none;
+  /* Asegura que la animación no se active al pasar el cursor si está deshabilitado */
+  pointer-events: none;
+}

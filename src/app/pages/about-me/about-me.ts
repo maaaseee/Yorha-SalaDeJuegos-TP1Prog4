@@ -1,5 +1,6 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { GithubService, GitHubUser } from '../../services/github/github-service';
+import { CommonModule, NgOptimizedImage } from '@angular/common';
 
 type Project = {
   id: number;
@@ -12,12 +13,15 @@ type Project = {
 @Component({
   selector: 'app-about-me',
   standalone: true,
-  imports: [],
+  imports: [NgOptimizedImage, CommonModule],
   templateUrl: './about-me.html',
   styleUrl: './about-me.css'
 })
+
 export class AboutMe implements OnInit {
   githubUser = signal<GitHubUser | undefined>(undefined);
+
+  isImageLoaded = false;
 
   constructor(private githubService: GithubService) {}
 
@@ -30,6 +34,10 @@ export class AboutMe implements OnInit {
         console.error('Error al obtener datos de GitHub:', err);
       }
     });
+  }
+
+  onImageLoad(): void {
+    this.isImageLoaded = true;
   }
 
   projects: Project[] = [

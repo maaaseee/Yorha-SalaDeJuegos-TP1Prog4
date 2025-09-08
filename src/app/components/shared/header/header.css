@@ -19,9 +19,12 @@ nav {
 .header-title {
     text-decoration: none;
     color: var(--color-accent);
-    font-family: 'Montserrat', sans-serif;
     font-size: 1.4rem;
-    font-weight: 100;
+    letter-spacing: 0.3rem;
+}
+
+.header-title h1 {
+    font-weight: normal;
 }
 
 .navbar {

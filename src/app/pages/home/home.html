@@ -1,12 +1,14 @@
-<main class="main">
+<main>
   <div class="content">
-    <div class="title-container" animate.enter="enter-animation ">
+    <div class="title-container" animate.enter="enter-animation">
       <h1>{{ homeTitle }}</h1>
       <img draggable="false" class="yorha-logo" src="/imgs/yorha.png" alt="Yorha">
     </div>
     <section class="game-carrousel" animate.enter="enter-animation">
       <button class="nav-button prev-button" (click)="scrollLeft()">
-        <span>↩</span>
+        <span class="material-symbols-outlined">
+          keyboard_double_arrow_left
+        </span>
       </button>
 
       <div class="games-container" #gamesContainer>
@@ -18,7 +20,9 @@
       </div>
 
       <button class="nav-button next-button" (click)="scrollRight()">
-        <span>↪</span>
+        <span class="material-symbols-outlined">
+          keyboard_double_arrow_right
+        </span>
       </button>
     </section>
   </div>

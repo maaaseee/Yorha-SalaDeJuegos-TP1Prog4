@@ -12,22 +12,22 @@ p {
 }
 
 main {
-    width: 100%;
-    min-height: 100%;
-    display: flex;
-    justify-content: center;
-    padding: 1rem;
-    box-sizing: inherit;
-    position: relative;
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+  box-sizing: inherit;
+  position: relative;
 }
 
 .content {
-    display: flex;
-    flex-direction: column;
-    justify-content: left;
-    width: 100%;
-    max-width: 1100px;
-    margin-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: left;
+  width: 100%;
+  max-width: 1200px;
+  margin-bottom: 3rem;
 }
 
 .content h1 {
@@ -41,6 +41,7 @@ main {
 .yorha-logo {
   height: 180px;
   width: 180px;
+  user-select: none;
 }
 
 .title-container {
@@ -50,10 +51,6 @@ main {
   gap: 3dvh;
   margin-bottom: 40px;
 }
-
-/* .title-container h1 {
-  font-size: 3.95rem;
-} */
 
 .game-carrousel {
   /* Usamos flexbox para centrar y alinear los botones junto al carrusel */
