@@ -1,0 +1,47 @@
+import { Component, ElementRef, ViewChild } from '@angular/core';
+import { GameCard, GameInfo } from '../../components/game-card/game-card';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'home',
+  imports: [GameCard, CommonModule],
+  templateUrl: './home.html',
+  styleUrl: './home.css',
+  standalone: true
+})
+export class Home {
+  // Con ViewChild, obtenemos la referencia al elemento 'section' en el DOM.
+  @ViewChild('gamesContainer') gamesContainer!: ElementRef<HTMLElement>;
+
+  homeTitle = "YoRHa Game Room"
+  games: GameInfo[] = [
+    {
+      title: 'Ahorcado',
+      description: 'Adivina la palabra oculta. Cada error te acerca a la derrota.'
+    },
+    {
+      title: 'Preguntados',
+      description: 'Responde preguntas de cultura general y demuestra tu conocimiento.'
+    },
+    {
+      title: 'Mayor o menor',
+      description: 'El clásico juego de la infancia, contra la IA o un amigo.'
+    },
+    {
+      title: 'Sudoku',
+      description: 'Los números no deben repetirse en la fila o columna'
+    }
+  ];
+
+  scrollLeft(): void {
+    const element = this.gamesContainer.nativeElement;
+    const scrollAmount = element.firstElementChild?.clientWidth || 300; // Por defecto 300px si no hay elementos
+    element.scrollLeft -= scrollAmount + 25; // 20px es el gap entre tarjetas
+  }
+
+  scrollRight(): void {
+    const element = this.gamesContainer.nativeElement;
+    const scrollAmount = element.firstElementChild?.clientWidth || 300;
+    element.scrollLeft += scrollAmount + 25;
+  }
+}

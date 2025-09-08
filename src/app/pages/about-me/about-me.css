@@ -1,0 +1,152 @@
+/* src/app/pages/about-me/about-me.component.css */
+
+.main-about-me {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2rem;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.about-me-container {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  max-width: 900px;
+  width: 100%;
+}
+
+.user-profile-card,
+.projects-section {
+  border: 2px solid var(--color-primary);
+  padding: 2rem;
+  background-color: var(--color-background);
+  animation: fadeIn 1s ease-in-out forwards;
+}
+
+.user-profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.profile-avatar {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 2px solid var(--color-primary);
+  filter: grayscale(100%);
+  margin-bottom: 1.5rem;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.profile-handle {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0;
+}
+
+.user-id,
+.user-status {
+  font-family: monospace;
+  color: var(--color-highlight);
+  font-size: 0.9rem;
+}
+
+.user-bio {
+  color: var(--color-accent);
+  text-align: center;
+  max-width: 600px;
+  line-height: 1.5;
+  margin-top: 1rem;
+  padding: 1px 3px;
+  background-color: var(--color-block);
+}
+
+.contact-link {
+  color: var(--color-primary);
+  font-family: monospace;
+  text-decoration: none;
+  border: 1px solid var(--color-primary);
+  padding: 0.5rem 1rem;
+  transition: all 0.3s ease;
+}
+
+.contact-link:hover {
+  background-color: var(--color-accent);
+  color: var(--color-background);
+}
+
+.projects-section {
+  animation-delay: 0.5s;
+}
+
+.projects-section h2 {
+  font-size: 2rem;
+  color: var(--color-primary);
+  border-bottom: 1px solid var(--color-primary);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  border: 1px solid var(--color-highlight);
+  padding: 1rem;
+  background-color: var(--color-background);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.project-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border: 1px solid var(--color-primary);
+}
+
+.project-card h3 {
+  color: var(--color-primary);
+  margin-top: 0.5rem;
+}
+
+.project-card p {
+  color: var(--color-highlight);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.project-link {
+  color: var(--color-primary);
+  font-family: monospace;
+  text-decoration: none;
+  margin-top: 1rem;
+  transition: color 0.3s ease;
+}
+
+.project-link:hover {
+  color: var(--color-accent);
+}
+
+/* Animación de entrada */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

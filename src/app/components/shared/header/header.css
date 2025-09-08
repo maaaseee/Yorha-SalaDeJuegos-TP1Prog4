@@ -1,0 +1,53 @@
+header {
+    /* Usamos la paleta de Nier: un fondo muy claro. */
+    background-color: var(--color-block);
+    color: var(--color-primary);
+    width: 100%;
+    padding: 1rem 2rem;
+    border-bottom: 2px solid var(--color-primary); /* Una línea sutil para separar el header */
+    position: sticky; /* Se mantiene visible al hacer scroll */
+    top: 0;
+    z-index: 1000; /* Aseguramos que esté sobre otros elementos */
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-title {
+    text-decoration: none;
+    color: var(--color-accent);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 100;
+}
+
+.navbar {
+    display: flex;
+    list-style: none; /* Quitamos los puntos de la lista. */
+    padding: 0;
+    margin: 0;
+}
+
+
+.navbar a {
+    display: block;
+    text-decoration: none; /* Quitamos el subrayado de los enlaces. */
+    color: var(--color-accent);
+    transition: color 0.3s ease;
+    padding: 15px 20px;
+}
+
+.navbar a:hover {
+    color: var(--color-highlight);
+}
+
+.navbar li {
+    transition: background-color 0.3s ease;
+}
+
+.navbar li:hover {
+    background-color: var(--color-accent);
+}

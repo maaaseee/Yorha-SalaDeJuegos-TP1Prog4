@@ -1,0 +1,39 @@
+<main class="main-about-me">
+  <section class="about-me-container">
+    <div class="user-profile-card enter-animation">
+      <img
+        class="profile-avatar"
+        src="{{ githubUser()?.avatar_url }}"
+        alt="Perfil de la Unidad YoRHa"
+      />
+      <div class="profile-info">
+        <h1 class="profile-handle">@{{ githubUser()?.username }}</h1>
+        <h4>{{ githubUser()?.name }}</h4>
+        <p class="user-id">{{ githubUser()?.id }}</p>
+        <p class="user-status">Estado: Conectado. Protocolo de desarrollo activo.</p>
+        <p class="user-bio">
+          {{ githubUser()?.bio }}
+        </p>
+        <a href="mailto:federicoaieta@gmail.com" class="contact-link">
+          <i class="fas fa-envelope"></i> Contactar al operador
+        </a>
+      </div>
+    </div>
+
+    <div class="projects-section mission-log enter-animation">
+      <h2>Mis proyectos 🏗️</h2>
+      <div class="projects-grid">
+        @for (project of projects; track project.id) {
+          <div class="project-card">
+            <img [src]="project.imageUrl" [alt]="project.name" class="project-image" />
+            <h3>{{ project.name }}</h3>
+            <p>{{ project.description }}</p>
+            <a [href]="project.url" target="_blank" class="project-link">
+              Ver Proyecto <i class="fas fa-external-link-alt"></i>
+            </a>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+</main>

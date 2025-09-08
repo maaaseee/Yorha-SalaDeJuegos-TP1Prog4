@@ -1,0 +1,25 @@
+<main class="main">
+  <div class="content">
+    <div class="title-container" animate.enter="enter-animation ">
+      <h1>{{ homeTitle }}</h1>
+      <img draggable="false" class="yorha-logo" src="/imgs/yorha.png" alt="Yorha">
+    </div>
+    <section class="game-carrousel" animate.enter="enter-animation">
+      <button class="nav-button prev-button" (click)="scrollLeft()">
+        <span>↩</span>
+      </button>
+
+      <div class="games-container" #gamesContainer>
+        @for (game of games; track $index) {
+          <game-card [game]="game"></game-card>
+        } @empty {
+          <h2>No hay juegos disponibles</h2>
+        }
+      </div>
+
+      <button class="nav-button next-button" (click)="scrollRight()">
+        <span>↪</span>
+      </button>
+    </section>
+  </div>
+</main>
