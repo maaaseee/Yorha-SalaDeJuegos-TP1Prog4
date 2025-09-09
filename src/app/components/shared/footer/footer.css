@@ -1,3 +1,100 @@
-footer {
-    background-color: var(--color-block);
+/* Estilos para el componente footer */
+:host {
+  width: 100%; /* Asegura que el componente ocupe todo el ancho */
+}
+
+.yorha-footer {
+  width: 100%;
+  border-top: 1px solid var(--color-block);
+  background-color: var(--color-background);
+  color: var(--color-primary);
+  padding: 1.5rem 2rem;
+  display: flex;
+  flex-wrap: wrap; /* Permite que los elementos se envuelvan en pantallas pequeñas */
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem; /* Espacio entre las secciones del footer */
+}
+
+.footer-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.system-message,
+.system-info,
+.copyright-info {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  margin: 0;
+  text-align: left;
+}
+
+/* Estilos para la sección de enlaces */
+.links-section {
+  flex-grow: 1; /* Permite que esta sección ocupe el espacio restante */
+  align-items: center;
+}
+
+.links-title {
+  font-family: monospace;
+  font-size: 0.9rem;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.footer-nav-list {
+  list-style: none; /* Elimina los puntos de la lista */
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: row; /* Enlaces en una fila */
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.footer-link {
+  color: var(--color-primary);
+  font-family: monospace;
+  text-decoration: none;
+  font-size: 0.8rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Espacio entre el ícono y el texto */
+}
+
+.footer-link:hover {
+  color: var(--color-block);
+}
+
+/* Estilos para el estado activo de los enlaces (si usas routerLinkActive) */
+.footer-link.active {
+  border-bottom: 1px solid var(--color-accent);
+}
+
+/* Responsividad para pantallas pequeñas */
+@media (max-width: 768px) {
+  .yorha-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .system-message {
+    text-align: center;
+  }
+  
+  .footer-section {
+    align-items: center;
+  }
+
+  .footer-nav-list {
+    flex-direction: column;
+    gap: 1rem;
+  }
 }

@@ -1,6 +1,32 @@
-<footer>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem nam rerum soluta inventore porro aspernatur numquam quod deleniti, voluptatem doloribus odit officiis veniam illum earum cumque quis quos harum quidem?</p>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem nam rerum soluta inventore porro aspernatur numquam quod deleniti, voluptatem doloribus odit officiis veniam illum earum cumque quis quos harum quidem?</p>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem nam rerum soluta inventore porro aspernatur numquam quod deleniti, voluptatem doloribus odit officiis veniam illum earum cumque quis quos harum quidem?</p>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem nam rerum soluta inventore porro aspernatur numquam quod deleniti, voluptatem doloribus odit officiis veniam illum earum cumque quis quos harum quidem?</p>
+<footer class="yorha-footer">
+  <div class="footer-section">
+    <p class="system-message">[[ Proyecto desarrollado en Angular <i class="fa-brands fa-angular"></i> ]] En desarrollo.</p>
+    <p class="system-message">[[ Versión: 1.0.0 ]]</p>
+  </div>
+  
+  <div class="footer-section links-section">
+    <h3 class="links-title">Registros del sistema</h3>
+    <nav>
+      <ul class="footer-nav-list">
+        @for (link of footerLinks; track link.label) {
+          <li>
+            <a 
+              [href]="link.url"
+              [target]="link.target || '_self'"
+              class="footer-link">
+              @if (link.iconClass) {
+                <i [class]="link.iconClass" aria-hidden="true"></i>
+              }
+              {{ link.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+  
+  <div class="footer-section">
+    <p class="copyright-info">© 2025 Yorha Game Room. Todos los derechos reservados.</p>
+    <p class="system-info">Autor: Federico Aieta</p>
+  </div>
 </footer>

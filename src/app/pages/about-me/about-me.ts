@@ -43,17 +43,17 @@ export class AboutMe implements OnInit {
   projects: Project[] = [
     {
       id: 1,
-      name: 'Simulador de IA',
-      description: 'Una interfaz para simular el comportamiento de una red neuronal.',
-      imageUrl: '/assets/imgs/ia-project.png',
-      url: 'https://github.com/tu-usuario/proyecto-ia'
+      name: 'NeonBits | Autoservicio de hardware',
+      description: 'Un autoservicio en el que podes llevar componentes y periféricos de PC.',
+      imageUrl: '/imgs/NeonBits_Miniatura.png',
+      url: 'https://github.com/juliancz-a/ProgIII-TP-Autoservicio'
     },
     {
       id: 2,
-      name: 'Sistema de Mapeo Global',
-      description: 'Herramienta para visualizar datos geoespaciales críticos.',
-      imageUrl: '/assets/imgs/map-project.png',
-      url: 'https://github.com/tu-usuario/proyecto-mapa'
+      name: 'Pop the Card',
+      description: 'Un juego sobre descubrir palabras en un corto periodo de tiempo, usando cartas y comodines.',
+      imageUrl: '/imgs/popthecard.png',
+      url: 'https://github.com/juliancz-a/SP_GRUPO_5_Pygame'
     },
   ];
 }

@@ -36,12 +36,12 @@ export class Home {
   scrollLeft(): void {
     const element = this.gamesContainer.nativeElement;
     const scrollAmount = element.firstElementChild?.clientWidth || 300; // Por defecto 300px si no hay elementos
-    element.scrollLeft -= scrollAmount + 25; // 20px es el gap entre tarjetas
+    element.scrollLeft -= scrollAmount + 40; 
   }
 
   scrollRight(): void {
     const element = this.gamesContainer.nativeElement;
     const scrollAmount = element.firstElementChild?.clientWidth || 300;
-    element.scrollLeft += scrollAmount + 25;
+    element.scrollLeft += scrollAmount + 40;
   }
 }

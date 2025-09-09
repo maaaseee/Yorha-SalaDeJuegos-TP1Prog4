@@ -27,20 +27,42 @@
         <p class="user-bio">
           {{ githubUser()?.bio }}
         </p>
-        <a href="mailto:federicoaieta@gmail.com" class="contact-link">
+        <a href="mailto:federicoaieta@gmail.com" class="yorha-button">
           <i class="fas fa-envelope"></i> Contactar al operador
         </a>
       </div>
     </div>
+    <div class="game-explanation-section mission-log">
+      <h2>Protocolo de Entrenamiento: Sudoku</h2>
+      <div class="game-explanation-content">
+        <p class="explanation-text">
+          El Sudoku, también conocido como "Protocolo de Llenado de Números", es una prueba de lógica y deducción. La misión es llenar una cuadrícula de 9x9 con dígitos del 1 al 9, asegurándose de que cada número aparezca una sola vez en cada fila, en cada columna y en cada subcuadrícula de 3x3.
+        </p>
+        <p class="explanation-text">
+          Aunque la interfaz inicial pueda parecer incompleta, la solución se encuentra mediante el análisis de las restricciones. Cada celda es una variable, y cada fila, columna y subcuadrícula es una restricción que debe cumplirse para lograr la solución final.
+        </p>
+        <p class="explanation-text">
+          Este ejercicio entrena las capacidades de resolución de problemas de la Unidad, agudizando la capacidad de procesar grandes cantidades de datos y encontrar patrones en sistemas aparentemente caóticos.
+        </p>
+        <div class="game-rules-list">
+          <h3>Reglas del Protocolo:</h3>
+          <ul>
+            <li>Cada fila debe contener los números del 1 al 9 una sola vez.</li>
+            <li>Cada columna debe contener los números del 1 al 9 una sola vez.</li>
+            <li>Cada subcuadrícula de 3x3 debe contener los números del 1 al 9 una sola vez.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
     <div class="projects-section mission-log">
-      <h2>Mis proyectos 🏗️</h2>
+      <h2>Mis proyectos <i class="fa-solid fa-diagram-project"></i></h2>
       <div class="projects-grid">
         @for (project of projects; track project.id) {
           <div class="project-card">
             <img [src]="project.imageUrl" [alt]="project.name" class="project-image" />
             <h3>{{ project.name }}</h3>
             <p>{{ project.description }}</p>
-            <a [href]="project.url" target="_blank" class="project-link">
+            <a [href]="project.url" target="_blank" class="yorha-button">
               Ver Proyecto <i class="fas fa-external-link-alt"></i>
             </a>
           </div>

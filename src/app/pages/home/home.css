@@ -1,14 +1,9 @@
 h1 {
-  font-size: 4.25rem;
+  font-size: clamp(1.4rem, 6vw, 4rem);
   font-weight: normal;
   letter-spacing: 0.5rem;
   color: #454138;
   text-shadow: 0.25rem 0.25rem 0 var(--color-highlight);
-}
-
-p {
-  margin: 0;
-  color: var(--gray-700);
 }
 
 main {
@@ -24,23 +19,16 @@ main {
 .content {
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: left;
-  width: 100%;
-  max-width: 1200px;
+  width: 75%;
   margin-bottom: 3rem;
 }
 
-.content h1 {
-  margin-top: 1.75rem;
-}
-
-.content p {
-  margin-top: 1.5rem;
-}
 
 .yorha-logo {
-  height: 180px;
-  width: 180px;
+  height: auto;
+  max-width: 20vh; /* que se reduzca en pantallas chicas */
   user-select: none;
 }
 
@@ -50,29 +38,29 @@ main {
   align-items: center;
   gap: 3dvh;
   margin-bottom: 40px;
+  margin-top: 1.75rem;
 }
 
 .game-carrousel {
   /* Usamos flexbox para centrar y alinear los botones junto al carrusel */
   display: flex;
   align-items: center;
-  position: relative;
   width: 100%;
-  justify-content: space-evenly;
+  max-width: 1100px;
+  gap: 10px;
+  justify-content: center;
 }
 
 .games-container {
   display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-content: left;
-  overflow-x: scroll; /* Permite el desplazamiento horizontal */
+  flex: 1;
+  overflow-x: auto; /* Permite el desplazamiento horizontal */
   scroll-snap-type: x mandatory; /* Habilita el "snap" */
-  -webkit-overflow-scrolling: touch; /* Mejora la experiencia en móviles */
+  -webkit-overflow-scrolling: touch; /* iOS */
+  touch-action: pan-x;               /* 👈 habilita swipe horizontal */
+  scroll-behavior: smooth;           /* scroll suave en JS */
   gap: 20px;
   padding: 20px 2rem;
-  max-height: 300px;
-  max-width: 90%;
 }
 
 /* Oculta la barra de scroll en Webkit */
@@ -87,21 +75,12 @@ main {
   font-size: 2rem;
   cursor: pointer;
   padding: 0 10px;
-  position: absolute; /* Posiciona los botones encima del carrusel */
-  z-index: 10;
   transition: all 0.3s ease;
-}
-
-.prev-button {
-  left: 0;
-}
-
-.next-button {
-  right: 0;
+  /* quita position:absolute */
 }
 
 .nav-button:hover {
-  background-color: var(--color-highlight);
+  background-color: var(--color-block);
   color: var(--color-background);
 }
 
@@ -119,16 +98,52 @@ main {
     }
 }
 
-@media screen and (max-width: 650px) {
-    .content {
-        flex-direction: column;
-        width: max-content;
-    }
+@media (max-width: 992px) {
+  .game-carrousel {
+    flex-direction: column; /* botones arriba/abajo */
+    max-width: 100%;
+  }
 
+  .games-container {
+    width: 100%;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .nav-button {
+    position: static; /* se ubican normal en vez de absolute */
+    order: -1; /* arriba del carrusel */
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-button {
+    display: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .content {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .yorha-logo {
+    width: 120px; /* reduce tamaño */
+  }
+
+  .games-container {
+    gap: 10px;
+    padding: 10px;
+  }
+}
+
+@media screen and (max-width: 650px) {
     .divider {
-        height: 1px;
-        width: 100%;
-        background: var(--red-to-pink-to-purple-horizontal-gradient);
-        margin-block: 1.5rem;
+      height: 1px;
+      width: 100%;
+      background: var(--red-to-pink-to-purple-horizontal-gradient);
+      margin-block: 1.5rem;
     }
 }

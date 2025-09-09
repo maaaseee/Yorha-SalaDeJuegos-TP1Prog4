@@ -1,21 +1,18 @@
 <header>
   <nav>
-    <a class="header-title" routerLink="/">
+    <a routerLink="/" class="header-title">
       <h1>YoRHa Game Room</h1>
     </a>
-    <ul class="navbar">
-      <li>
-        <a class="navbar-item" routerLink="/">Juegos</a>
-      </li>
-      <li>
-        <a class="navbar-item" routerLink="/about-me">Sobre mí</a>
-      </li>
-      <li>
-        <a class="navbar-item" routerLink="/login">Iniciar Sesión</a>
-      </li>
-      <li>
-        <a class="navbar-item" routerLink="/register">Registrarse</a>
-      </li>
+    
+    <button class="menu-toggle-button" (click)="toggleMenu()">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <ul class="navbar" [class.is-open]="isMenuOpen">
+      <li><a (click)="closeMenu()" routerLink="/game">Juegos</a></li>
+      <li><a (click)="closeMenu()" routerLink="/about-me">Sobre mi</a></li>
+      <li><a (click)="closeMenu()" routerLink="/login">Iniciar sesion</a></li>
+      <li><a (click)="closeMenu()" routerLink="/register">Registrase</a></li>
     </ul>
   </nav>
 </header>
