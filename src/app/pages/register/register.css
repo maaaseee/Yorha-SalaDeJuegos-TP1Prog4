@@ -2,15 +2,15 @@ main {
   width: 100%;
   display: flex;
   justify-content: center;
-  align-items: center; /* Esto centrará verticalmente el contenido */
+  align-items: center; 
   box-sizing: border-box;
   padding: 3rem;
 }
 
 /* Error Message Box Styles */
 .error-message-box {
-  background-color: #ffcccc; /* Light red background */
-  color: #c00000; /* Dark red text */
+  background-color: #ffcccc; 
+  color: #c00000;
   border: 1px solid #c00000;
   padding: 10px;
   margin-top: 20px;
@@ -43,6 +43,6 @@ main {
 
 @media (max-width: 768px) {
   main {
-    padding: 1.5rem;
+    padding: 1.2rem;
   }
 }

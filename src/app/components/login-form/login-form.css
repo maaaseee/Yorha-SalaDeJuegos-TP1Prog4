@@ -66,6 +66,11 @@ h2 {
   outline: 1px solid #ff3333;;
 }
 
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+
 .password-wrapper {
   position: relative;
   width: 100%;

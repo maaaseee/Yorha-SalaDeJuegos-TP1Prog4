@@ -2,9 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UserLogin } from '../../models/user/UserLogin';
-import { Router, RouterLink } from '@angular/router';
-import { AuthService } from '../../services/user/auth-service';
-import { SpinnerService } from '../../services/loading-service/spinner-service';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'login-form',

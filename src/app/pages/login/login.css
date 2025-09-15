@@ -2,7 +2,7 @@ main {
   width: 100%;
   display: flex;
   justify-content: center;
-  align-items: center; /* Esto centrará verticalmente el contenido */
+  align-items: center;
   box-sizing: border-box;
   padding: 3rem;
 }
@@ -26,5 +26,11 @@ main {
   
   to {    
       opacity: 1;    
+  }
+}
+
+@media (max-width: 768px) {
+  main {
+    padding: 1.2rem;
   }
 }

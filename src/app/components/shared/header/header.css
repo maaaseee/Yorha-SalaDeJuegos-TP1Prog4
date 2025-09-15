@@ -73,36 +73,45 @@ nav {
   cursor: pointer;
 }
 
+.header-title h1,
+.navbar a {
+  user-select: none;
+}
+
 @media (max-width: 768px) {
-    .header-title {
-      font-size: 1rem;
-    }
+  nav {
+    gap: 20px;
+  }
 
-    .menu-toggle-button {
-      display: block;
-    }
+  .header-title {
+    font-size: 1rem;
+  }
 
-    .navbar {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      width: 100%;
-      flex-direction: column;
-      background-color: var(--color-block);
-      border-top: 2px solid var(--color-primary);
-      padding: 0;
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease-in-out, padding 0.3s ease-in-out;
-    }
-    
-    .navbar.is-open {
-      max-height: 500px;
-    }
+  .menu-toggle-button {
+    display: block;
+  }
 
-    .navbar li a {
-      text-align: center;
-      padding: 1rem;
-      width: 100%;
-    }
+  .navbar {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    background-color: var(--color-block);
+    border-top: 2px solid var(--color-primary);
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out, padding 0.3s ease-in-out;
+  }
+  
+  .navbar.is-open {
+    max-height: 500px;
+  }
+
+  .navbar li a {
+    text-align: center;
+    padding: 1rem;
+    width: 100%;
+  }
 }

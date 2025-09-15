@@ -24,7 +24,7 @@
         }
     </div>
     <div class="input-group">
-        <label for="first_name">Nombres</label>
+        <label for="first_name">Nombre/s</label>
         <input id="first_name" type="text" formControlName="first_name" placeholder="Federico">
         @let first_name = registerForm.get('first_name');
         @if (first_name?.invalid && (first_name?.touched || first_name?.dirty)) {
@@ -36,7 +36,7 @@
         }
     </div>
     <div class="input-group">
-        <label for="last_name">Apellidos</label>
+        <label for="last_name">Apellido/s</label>
         <input id="last_name" type="text" formControlName="last_name" placeholder="Aieta">
         @let last_name = registerForm.get('last_name');
         @if (last_name?.invalid && (last_name?.touched || last_name?.dirty)) {
@@ -48,7 +48,7 @@
         }
     </div>
     <div class="input-group">
-        <label for="birth_date">Edad</label>
+        <label for="birth_date">Fecha de nacimiento</label>
         <input id="birth_date" type="date" formControlName="birth_date" placeholder="0...">
         @let birth_date = registerForm.get('birth_date');
         @if (birth_date?.invalid && (birth_date?.touched || birth_date?.dirty)) {

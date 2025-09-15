@@ -1,11 +1,11 @@
 .app-container {
-  display: flex; /* Make it a flex container */
-  flex-direction: column; /* Stack children vertically */
-  min-height: 100vh; /* Ensure it's at least the height of the viewport */
+  display: flex; 
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 .content-wrapper {
-  flex: 1; /* This is the key part. It makes the content area grow and push the footer down. */
+  flex: 1;
 }
 
 main {
@@ -35,7 +35,6 @@ main {
   .divider {
       height: 1px;
       width: 100%;
-      background: var(--red-to-pink-to-purple-horizontal-gradient);
       margin-block: 1.5rem;
   }
 }

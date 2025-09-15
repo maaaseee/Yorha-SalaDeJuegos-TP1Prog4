@@ -32,12 +32,15 @@
             </div>
         }
     </div>
+    
     <div class="change-form">
         <span>¿Ya tenes una cuenta?</span><a routerLink="/register">Registrarse</a>
     </div>
+
     <button type="button" class="quick-login-btn" (click)="openPopup()">
         <i class="fa-solid fa-user"></i> Acceso rápido
     </button>
+
     <button type="submit" [disabled]="loginForm.invalid" class="submit-button">Iniciar sesión</button>
     @if (serverError) {
         <div class="error-message-box">
@@ -45,6 +48,7 @@
         </div>
     }
 </form>
+
 <div class="quick-popup" [class.show]="popupOpen">
     <div class="quick-popup-content">
         <span class="quick-popup-close" (click)="closePopup()">&times;</span>

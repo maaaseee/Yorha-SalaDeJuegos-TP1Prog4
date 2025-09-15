@@ -1,5 +1,4 @@
 import { Component, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
 
 export type GameInfo = {
   title: string;
