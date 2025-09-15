@@ -1,5 +1,5 @@
 <main>
     <div class="content" animate.enter="enter-animation">
-        <login-form></login-form>
+        <login-form [serverError]="errorMessage()" (onLoginSubmit)="handleLogin($event)"></login-form>
     </div>
 </main>

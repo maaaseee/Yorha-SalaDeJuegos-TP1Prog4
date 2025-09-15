@@ -49,18 +49,19 @@ nav {
   color: var(--color-accent);
   transition: color 0.3s ease;
   padding: 15px 20px;
+  cursor: pointer;
 }
 
 .navbar a:hover {
-    color: var(--color-highlight);
+  color: var(--color-highlight);
 }
 
 .navbar li {
-    transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease;
 }
 
 .navbar li:hover {
-    background-color: var(--color-accent);
+  background-color: var(--color-accent);
 }
 
 .menu-toggle-button {

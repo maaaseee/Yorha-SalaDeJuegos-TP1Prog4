@@ -1,5 +1,5 @@
 h1 {
-  font-size: clamp(1.4rem, 6vw, 4rem);
+  font-size: clamp(3rem, 6vw, 4rem);
   font-weight: normal;
   letter-spacing: 0.5rem;
   color: #454138;
@@ -25,10 +25,9 @@ main {
   margin-bottom: 3rem;
 }
 
-
 .yorha-logo {
   height: auto;
-  max-width: 20vh; /* que se reduzca en pantallas chicas */
+  max-width: 20vh;
   user-select: none;
 }
 
@@ -42,7 +41,6 @@ main {
 }
 
 .game-carrousel {
-  /* Usamos flexbox para centrar y alinear los botones junto al carrusel */
   display: flex;
   align-items: center;
   width: 100%;
@@ -54,16 +52,15 @@ main {
 .games-container {
   display: flex;
   flex: 1;
-  overflow-x: auto; /* Permite el desplazamiento horizontal */
-  scroll-snap-type: x mandatory; /* Habilita el "snap" */
-  -webkit-overflow-scrolling: touch; /* iOS */
-  touch-action: pan-x;               /* 👈 habilita swipe horizontal */
-  scroll-behavior: smooth;           /* scroll suave en JS */
+  overflow-x: auto; 
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;    
+  scroll-behavior: smooth;  
   gap: 20px;
   padding: 20px 2rem;
 }
 
-/* Oculta la barra de scroll en Webkit */
 .games-container::-webkit-scrollbar {
   display: none;
 }
@@ -76,7 +73,6 @@ main {
   cursor: pointer;
   padding: 0 10px;
   transition: all 0.3s ease;
-  /* quita position:absolute */
 }
 
 .nav-button:hover {
@@ -100,7 +96,7 @@ main {
 
 @media (max-width: 992px) {
   .game-carrousel {
-    flex-direction: column; /* botones arriba/abajo */
+    flex-direction: column;
     max-width: 100%;
   }
 
@@ -111,8 +107,8 @@ main {
   }
 
   .nav-button {
-    position: static; /* se ubican normal en vez de absolute */
-    order: -1; /* arriba del carrusel */
+    position: static;
+    order: -1;
     font-size: 1.5rem;
   }
 }
@@ -120,6 +116,11 @@ main {
 @media (max-width: 768px) {
   .nav-button {
     display: none;
+  }
+
+  h1 {
+    text-align: center;
+    text-shadow: 0.14rem 0.14rem 0 var(--color-highlight); 
   }
 }
 
@@ -130,7 +131,7 @@ main {
   }
 
   .yorha-logo {
-    width: 120px; /* reduce tamaño */
+    width: 120px;
   }
 
   .games-container {

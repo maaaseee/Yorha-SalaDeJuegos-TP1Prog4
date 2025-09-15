@@ -1,20 +1,15 @@
 :root {
-  /* Colores de texto y elementos principales */
-  --color-primary: #1a1a1a; /* Un gris muy oscuro, casi negro, para el texto principal. */
-  --color-secondary: #4a4a4a; /* Un gris más claro para texto secundario o iconos. */
-  --color-accent: #f0f0e8; /* Un gris muy claro, casi blanco, para fondos y elementos destacados. */
+  --color-primary: #1a1a1a;
+  --color-secondary: #4a4a4a; 
+  --color-accent: #f0f0e8; 
   --color-block: #39352b;
 
-  /* Color de fondo que imita el efecto sepia/blanco roto del juego */
-  --color-background: #c8c5ad; /* Un blanco roto o beige muy sutil para el fondo de la página. */
+  --color-background: #c8c5ad;
   
-  /* Para elementos interactivos, como botones o enlaces activos. */
-  --color-highlight: #737373; /* Un gris intermedio para "resaltar" sin romper la monocromía. */
-  
-  /* Puedes añadir un color de acento para errores o estados especiales si lo necesitas */
-  --color-error: #cc0000;
-}/* You can add global styles to this file, and also import other style files */
+  --color-highlight: #737373;
 
+  --color-error: #cc0000;
+}
 
 * {
   margin: 0;

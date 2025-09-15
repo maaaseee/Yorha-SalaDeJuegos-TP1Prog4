@@ -1,5 +1,5 @@
 <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form" action="POST">
-    <h2>Crear nueva cuenta</h2>
+    <h2>Crear cuenta nueva</h2>
     <div class="input-group">
         <label for="email">Correo electrónico</label>
         <input id="email" type="email" formControlName="email" placeholder="correo@hotmail.com">
@@ -19,23 +19,77 @@
             <div class="error-message">
                 @if (username?.errors?.['required']) { <span>El nombre de usuario es obligatorio.</span> }
                 @if (username?.errors?.['minlength']) { <span>El nombre de usuario debe contar con al menos 4 caracteres.</span> }
-                @if (username?.errors?.['maxlength']) { <span>El nombre de usuario debe tener como maximo 32 caracteres.</span> }
+                @if (username?.errors?.['maxlength']) { <span>El nombre de usuario puede tener como máximo 32 caracteres.</span> }
+            </div>
+        }
+    </div>
+    <div class="input-group">
+        <label for="first_name">Nombres</label>
+        <input id="first_name" type="text" formControlName="first_name" placeholder="Federico">
+        @let first_name = registerForm.get('first_name');
+        @if (first_name?.invalid && (first_name?.touched || first_name?.dirty)) {
+            <div class="error-message">
+                @if (first_name?.errors?.['required']) { <span>El nombre es obligatorio.</span> }
+                @if (first_name?.errors?.['minlength']) { <span>El nombre debe contar con al menos 3 caracteres.</span> }
+                @if (first_name?.errors?.['maxlength']) { <span>El nombre puede tener como máximo 40 caracteres.</span> }
+            </div>
+        }
+    </div>
+    <div class="input-group">
+        <label for="last_name">Apellidos</label>
+        <input id="last_name" type="text" formControlName="last_name" placeholder="Aieta">
+        @let last_name = registerForm.get('last_name');
+        @if (last_name?.invalid && (last_name?.touched || last_name?.dirty)) {
+            <div class="error-message">
+                @if (last_name?.errors?.['required']) { <span>El apellido es obligatorio.</span> }
+                @if (last_name?.errors?.['minlength']) { <span>El apellido debe contar con al menos 3 caracteres.</span> }
+                @if (last_name?.errors?.['maxlength']) { <span>El apellidp puede tener como máximo 40 caracteres.</span> }
+            </div>
+        }
+    </div>
+    <div class="input-group">
+        <label for="birth_date">Edad</label>
+        <input id="birth_date" type="date" formControlName="birth_date" placeholder="0...">
+        @let birth_date = registerForm.get('birth_date');
+        @if (birth_date?.invalid && (birth_date?.touched || birth_date?.dirty)) {
+            <div class="error-message">
+                @if (birth_date?.errors?.['required']) { <span>La fecha de nacimiento es obligatoria.</span> }
+                @if (birth_date?.errors?.['futureDate']) { <span>La fecha de nacimiento no puede ser una en el futuro.</span> }
+                @if (birth_date?.errors?.['invalidDate']) { <span>La fecha de nacimiento no es válida.</span> }
+                @if (birth_date?.errors?.['oldDate']) { <span>La fecha de nacimiento es demasiado antigua.</span> }
             </div>
         }
     </div>
     <div class="input-group">
         <label for="password">Contraseña</label>
-        <input id="password" type="password" formControlName="password">
+        <div class="password-wrapper">
+            <input 
+                id="password" 
+                type="{{ showPassword ? 'text' : 'password' }}" 
+                formControlName="password"
+            >
+            <button type="button" class="toggle-password" (click)="togglePassword()">
+                <i [ngClass]="showPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+            </button>
+        </div>
         @let password = registerForm.get('password');
         @if (password?.invalid && (password?.touched || password?.dirty)) {
             <div class="error-message">
                 @if (password?.errors?.['required']) { <span>La contraseña es obligatoria.</span> }
-                @if (password?.errors?.['minlength']) { <span>La contraseña debe contar con al menos 4 caracteres</span> }
-                @if (password?.errors?.['maxlength']) { <span>La contraseña debe tener como maximo 32 caracteres</span> }
+                @if (password?.errors?.['minlength']) { <span>La contraseña debe contar con al menos 8 caracteres</span> }
+                @if (password?.errors?.['maxlength']) { <span>La contraseña puede tener como máximo 32 caracteres</span> }
             </div>
         }
+    </div>
+    <div class="change-form">
+        <span>¿Ya tenes una cuenta?</span><a routerLink="/login">Inicia sesión</a>
     </div>
     <button type="submit" [disabled]="registerForm.invalid" class="submit-button">
         Registrarse
     </button>
+    @if (serverError) {
+        <div class="error-message-box">
+            <p>{{ serverError }}</p>
+        </div>
+    }
 </form>

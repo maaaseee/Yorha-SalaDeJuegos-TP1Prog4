@@ -1,5 +1,5 @@
 <main>
     <div class="content" animate.enter="enter-animation">
-        <register-form></register-form>
+        <register-form [serverError]="errorMessage()" (onRegisterSubmit)="handleSignUp($event)"></register-form>
     </div>
 </main>

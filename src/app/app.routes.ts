@@ -7,7 +7,8 @@ import { Register } from './pages/register/register';
 export const routes: Routes = [
     {
         path: '',
-        component: Home
+        component: Home,
+        title: 'YoRHa Game Room'
     },
     {
         path: 'about-me',

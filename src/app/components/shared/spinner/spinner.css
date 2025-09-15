@@ -1,0 +1,68 @@
+.spinner-overlay {
+  /* Posicionamiento fijo para que cubra toda la ventana del navegador */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw; /* 100% del ancho de la vista */
+  height: 100vh; /* 100% del alto de la vista */
+  
+  /* Centra el spinner y el mensaje */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  
+  /* Fondo semi-transparente para oscurecer el contenido de abajo */
+  background-color: rgba(0, 0, 0, 0.8); /* Puedes ajustar la transparencia (0.7) */
+  
+  /* Asegura que esté por encima de casi todos los demás elementos */
+  z-index: 9999; 
+  
+  /* Transición suave para cuando aparece y desaparece */
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+.loader {
+  position: relative;
+  margin: auto;
+  box-sizing: border-box;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 6px solid rgba(255, 255, 255, 0.1);
+  transform-origin: 50% 50%;
+  transform: perspective(200px) rotateX(66deg);
+  animation: spinner-wiggle 1.2s infinite;
+}
+
+.loader:before,
+.loader:after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  border: 6px solid #0000;
+  animation: spinner-spin 1.2s cubic-bezier(0.6, 0.2, 0, 0.8) infinite,
+    spinner-fade 1.2s linear infinite;
+}
+
+.loader:before {
+  border-top-color: var(--color-background);
+}
+
+.loader:after {
+  border-top-color: var(--color-background);
+  animation-delay: 0.4s;
+}
+
+@keyframes spinner-spin {
+  100% { transform: rotate(360deg)}
+}
+@keyframes spinner-fade {
+  25%, 75% { opacity: 0.1}
+  50% { opacity: 1 }
+}
+    
