@@ -96,7 +96,7 @@ h2 {
 .toggle-password {
   position: absolute;
   top: 50%;
-  right: 0.5rem;
+  right: 0.3rem;
   transform: translateY(-50%);
   border: none;
   background: transparent;

@@ -84,16 +84,12 @@ input[type="password"]::-ms-clear {
 .toggle-password {
   position: absolute;
   top: 50%;
-  right: 0.5rem;
+  right: 0.3rem;
   transform: translateY(-50%);
   border: none;
   background: transparent;
   cursor: pointer;
   font-size: 1.2rem;
-}
-
-.toggle-password i {
-  padding: 5px;
 }
 
 .error-message {
@@ -122,40 +118,11 @@ input[type="password"]::-ms-clear {
   font-family: monospace;
   text-transform: uppercase;
   padding: 12px 20px;
-  background-color: #b5af96;
   color: var(--color-primary);
   border: none;
   cursor: pointer;
   position: relative;
   overflow: hidden;
-  z-index: 1;
-}
-
-.submit-button::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: var(--color-block);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s ease-in-out;
-  -webkit-transition-duration: 0.2s;
-  -moz-transition-duration: 0.2s;
-  -o-transition-duration: 0.2s;
-  -ms-transition-duration: 0.2s;
-  transition-duration: 0.2s;
-  z-index: -1;
-}
-
-.submit-button:hover {
-  color: var(--color-background); 
-}
-
-.submit-button:hover::before {
-  transform: scaleX(1);
 }
 
 .submit-button:disabled {
@@ -167,6 +134,7 @@ input[type="password"]::-ms-clear {
   box-shadow: none;
   pointer-events: none;
 }
+
 .change-form {
   margin: 10px 0;
   display: flex;
@@ -179,15 +147,21 @@ input[type="password"]::-ms-clear {
   text-transform: uppercase;
   text-decoration: none;
   padding: 8px 16px;
-  background-color: #b5af96;
   color: var(--color-primary);
   cursor: pointer;
   position: relative;
   overflow: hidden;
+}
+
+.change-form a,
+.submit-button {
+  background-color: #b5af96;
   z-index: 1;
 }
 
-.change-form a::before {
+.change-form a::before,
+.submit-button::before,
+.quick-login-btn::before {
   content: '';
   position: absolute;
   top: 0;
@@ -206,11 +180,15 @@ input[type="password"]::-ms-clear {
   z-index: -1;
 }
 
-.change-form a:hover {
+.change-form a:hover,
+.submit-button:hover,
+.quick-login-btn:hover {
   color: var(--color-background);
 }
 
-.change-form a:hover::before {
+.change-form a:hover::before,
+.submit-button:hover::before,
+.quick-login-btn:hover::before {
   transform: scaleX(1);
 }
 
@@ -229,16 +207,19 @@ input[type="password"]::-ms-clear {
 }
 
 .quick-login-btn {
+  margin-bottom: 10px;
   font-family: monospace;
   text-transform: uppercase;
-  padding: 6px 10px;
+  padding: 10px 15px;
   background-color: #b5af96;
   color: var(--color-primary);
   border: none;
   cursor: pointer;
   display: flex;
+  position: relative;
   align-items: center;
   gap: 5px;
+  z-index: 1;
 }
 
 .quick-popup {
@@ -258,25 +239,25 @@ input[type="password"]::-ms-clear {
 }
 
 .quick-popup-content {
-  background-color: #fefefe;
+  background-color: var(--color-background);
   margin: 10% auto;
   padding: 20px;
-  border: 1px solid #888;
-  width: 300px;
+  width: 350px;
   border-radius: 8px;
   text-align: center;
 }
 
 .quick-popup-close {
-  color: #aaa;
+  color: var(--color-primary);
   float: right;
   font-size: 28px;
   font-weight: bold;
   cursor: pointer;
+  padding: 0 5px;
 }
 
 .quick-popup-close:hover {
-  color: black;
+  color: var(--color-block);
 }
 
 .quick-popup-users {
