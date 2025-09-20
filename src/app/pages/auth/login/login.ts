@@ -1,9 +1,9 @@
 import { Component, OnInit, signal } from '@angular/core';
-import { LoginForm } from "../../components/login-form/login-form";
-import { UserLogin } from '../../models/user/UserLogin';
-import { AuthService } from '../../services/user/auth-service';
+import { LoginForm } from '../../../components/login-form/login-form';
+import { UserLogin } from '../../../models/user/UserLogin';
+import { AuthService } from '../../../services/user/auth-service';
 import { Router } from '@angular/router';
-import { SpinnerService } from '../../services/loading-service/spinner-service';
+import { SpinnerService } from '../../../services/loading-service/spinner-service';
 
 @Component({
   selector: 'app-login',
@@ -21,11 +21,7 @@ export class Login implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.authService.user$.subscribe(user => {
-      if (user) {
-        this.router.navigateByUrl('/home');
-      }
-    })
+
   }
 
   async handleLogin(user: UserLogin) {

@@ -1,6 +1,7 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { GithubService, GitHubUser } from '../../services/github/github-service';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
+import { SpinnerService } from '../../services/loading-service/spinner-service';
 
 type Project = {
   id: number;
@@ -23,15 +24,22 @@ export class AboutMe implements OnInit {
 
   isImageLoaded = false;
 
-  constructor(private githubService: GithubService) {}
+  constructor(
+    private githubService: GithubService,
+    private spinner: SpinnerService
+  ) {}
 
   ngOnInit(): void {
-      this.githubService.getGitHubUser().subscribe({
+    this.spinner.start();
+    this.githubService.getGitHubUser().subscribe({
       next: (user) => {
         this.githubUser.set(user);
       },
       error: (err) => {
         console.error('Error al obtener datos de GitHub:', err);
+      },
+      complete: () => {
+        this.spinner.stop();
       }
     });
   }

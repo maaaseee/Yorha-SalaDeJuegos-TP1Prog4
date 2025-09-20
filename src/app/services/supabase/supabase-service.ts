@@ -9,7 +9,13 @@ export class SupabaseService {
   private supabase: SupabaseClient;
 
   constructor() {
-    this.supabase = createClient(environment.supabaseUrl, environment.supabaseAnonKey);
+    this.supabase = createClient(environment.supabaseUrl, environment.supabaseAnonKey, {
+      realtime: {
+        params: {
+          eventsPerSecond: 10,     // Limita a 2 eventos por segundo para mejorrendimiento
+        },
+      }
+    });
   }
 
   get client(): SupabaseClient {

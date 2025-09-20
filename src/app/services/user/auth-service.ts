@@ -1,40 +1,41 @@
 import { Injectable } from '@angular/core';
 import { SupabaseService } from '../supabase/supabase-service';
-import { BehaviorSubject, Observable } from 'rxjs';
-import { Session, User } from '@supabase/supabase-js';
 import { ProfileService } from './profile-service';
+import { BehaviorSubject } from 'rxjs';
+import { User } from '@supabase/supabase-js';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  private sessionSubject = new BehaviorSubject<Session | null>(null);
   private userSubject = new BehaviorSubject<User | null>(null);
-  session$: Observable<Session | null> = this.sessionSubject.asObservable();
   user$ = this.userSubject.asObservable();
   
   constructor(
     private supabaseClient: SupabaseService,
     private profileService: ProfileService
   ) {
-    this.supabaseClient.client.auth.getSession().then(({ data }) => {
-      this.sessionSubject.next(data.session);
-      this.userSubject.next(data.session?.user ?? null);
-    });
+    this.loadInitialUser();
 
-    // suscribirse a cambios de sesión
-    this.supabaseClient.client.auth.onAuthStateChange((_event, session) => {
-      this.sessionSubject.next(session);
-      this.userSubject.next(session?.user ?? null);
+    this.supabaseClient.client.auth.onAuthStateChange((event, session) => {
+      const user = session?.user ?? null;
+      this.userSubject.next(user);
     });
   }
-
-  get currentSession(): Session | null {
-    return this.sessionSubject.value;
+  
+  private async loadInitialUser() {
+    const { data: { user } } = await this.supabaseClient.client.auth.getUser();
+    this.userSubject.next(user ?? null);
   }
 
-  get currentUser(): User | null {
-    return this.sessionSubject.value?.user ?? null;
+  async getCurrentUser() {
+    try {
+      const { data } = await this.supabaseClient.client.auth.getUser();
+      return data.user ?? null;
+    } catch (err) {
+      console.error('Error obteniendo user', err);
+      return null;
+    }
   }
 
   async signUp(email: string, password: string) {
@@ -44,9 +45,6 @@ export class AuthService {
       }
     );
     if (error) throw error;
-    
-    this.sessionSubject.next(data.session);
-    this.userSubject.next(data.user);
 
     return data.user;
   }

@@ -3,10 +3,11 @@ import { RouterOutlet } from '@angular/router';
 import { Header } from './components/shared/header/header';
 import { Footer } from './components/shared/footer/footer';
 import { Spinner } from "./components/shared/spinner/spinner";
+import { ChatWidget } from './components/chat-widget/chat-widget';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header, Footer, Spinner],
+  imports: [RouterOutlet, Header, Footer, Spinner, ChatWidget],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

@@ -1,12 +1,11 @@
 import { Component, OnInit, signal } from '@angular/core';
-import { RegisterForm } from "../../components/register-form/register-form";
-import { UserSignUp } from '../../models/user/UserSignUp';
-import { AuthService } from '../../services/user/auth-service';
-import { ProfileService } from '../../services/user/profile-service';
+import { RegisterForm } from '../../../components/register-form/register-form';
+import { UserSignUp } from '../../../models/user/UserSignUp';
+import { AuthService } from '../../../services/user/auth-service';
+import { ProfileService } from '../../../services/user/profile-service';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { SupabaseService } from '../../services/supabase/supabase-service';
-import { SpinnerService } from '../../services/loading-service/spinner-service';
+import { SpinnerService } from '../../../services/loading-service/spinner-service';
 
 @Component({
   selector: 'app-register',
@@ -25,11 +24,6 @@ export class Register implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.authService.user$.subscribe(user => {
-      if (user) {
-        this.router.navigateByUrl('/home');
-      }
-    })
   }
 
   async handleSignUp(user: UserSignUp) {

@@ -1,29 +1,33 @@
 import { Routes } from '@angular/router';
-import { Home } from './pages/home/home';
-import { AboutMe } from './pages/about-me/about-me';
-import { Login } from './pages/login/login';
-import { Register } from './pages/register/register';
+import { guestGuard } from './guards/auth/guest-guard';
+import { ChatWidget } from './components/chat-widget/chat-widget';
 
 export const routes: Routes = [
     {
         path: '',
-        component: Home,
+        loadComponent: () => import('./pages/home/home').then(m => m.Home),
         title: 'YoRHa Game Room'
     },
     {
         path: 'about-me',
-        component: AboutMe,
+        loadComponent: () => import('./pages/about-me/about-me').then(m => m.AboutMe),
         title: 'YoRHa Game Room | Sobre mí'
     },
     {
         path: 'login',
-        component: Login,
-        title: 'YoRHa Game Room | Login'
+        loadComponent: () => import('./pages/auth/login/login').then(m => m.Login),
+        title: 'YoRHa Game Room | Login',
+        canActivate: [guestGuard]
     },
     {
         path: 'register',
-        component: Register,
-        title: 'YoRHa Game Room | Register'
+        loadComponent: () => import('./pages/auth/register/register').then(m => m.Register),
+        title: 'YoRHa Game Room | Register',
+        canActivate: [guestGuard]
+    },
+    {
+        path: "chat",
+        component: ChatWidget
     },
     {
         path: '**',

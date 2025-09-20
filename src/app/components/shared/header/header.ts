@@ -24,25 +24,14 @@ export class Header implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    this.subs.add(
-      this.authService.user$.subscribe(user => {
-        if (user) {
-          this.loadProfile(user.id);
-        } else {
-          this.profileService.clearProfile();
-          this.username.set('');
-        }
-      })
-    );
-
     // Cuando cambia el perfil en cache
-    this.subs.add(
-      this.profileService.profile$.subscribe(profile => {
-        if (profile) {
-          this.username.set(profile.username);
-        }
-      })
-    );
+    this.subs = this.authService.user$.subscribe(async user => {
+      if (user) {
+        await this.loadProfile(user.id);
+      } else {
+        this.username.set('');
+      }
+    });
   }
 
   ngOnDestroy() {
@@ -51,9 +40,12 @@ export class Header implements OnInit, OnDestroy {
 
   async loadProfile(userId: string) {
     try {
-      await this.profileService.getOwnProfile(userId);
-    } catch {
-      this.username.set('');
+      const profile = await this.profileService.getOwnProfile(userId);
+      if (profile) {
+        this.username.set(profile.username);
+      }
+    } catch (error) {
+      console.error('Error loading profile:', error);
     }
   }
 

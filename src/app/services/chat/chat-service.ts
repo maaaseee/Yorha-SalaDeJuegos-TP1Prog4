@@ -1,0 +1,92 @@
+import { Injectable, OnDestroy } from '@angular/core';
+import { SupabaseService } from '../supabase/supabase-service';
+import ChatMessage from '../../models/chat/ChatMessage';
+import { AuthService } from '../user/auth-service';
+import { BehaviorSubject } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ChatService implements OnDestroy {
+  private realtime: any = null;
+
+  private messagesSubject = new BehaviorSubject<any[]>([]);
+  messages$ = this.messagesSubject.asObservable();
+
+  constructor(
+    private supabaseService: SupabaseService, 
+    private authService: AuthService
+  ) {
+    this.init();
+    this.setUpRealtime();
+  }
+
+  ngOnDestroy(): void {
+    try {
+      if (this.realtime) {
+        this.supabaseService.client.removeChannel(this.realtime);
+        this.realtime = null;
+      }
+    } catch (err) {
+      console.warn('Failed to remove realtime channel', err);
+    }
+  }
+
+  private async init() {
+    const messages = await this.bringAllMessages();
+    this.messagesSubject.next(messages);
+  }
+
+  private setUpRealtime() {
+    try {
+      this.realtime = this.supabaseService.client
+      .channel("public:chat")
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'chat' },
+        async (payload: any) => {
+          const messages = await this.bringAllMessages();
+          this.messagesSubject.next(messages);
+        }
+      )
+      .subscribe((status: any) => {
+        console.log('🔌 Realtime status:', status);
+      });
+    } catch (error) {
+      console.log("NO SE PUDO REALIZAR LA CONEXION", error);
+    }
+  }
+
+  async bringAllMessages() {
+    const { data, error } = await this.supabaseService.client.from('chat')
+    .select(`
+      id,
+      msg_content,
+      created_at,
+      user:profiles (
+        id,
+        username
+      )
+    `)
+    .order('created_at', { ascending: true });
+
+    if (error) {
+      console.error('Error fetching messages:', error);
+      return [];
+    }
+
+    return data;
+  }
+
+  async createMessage(message: string): Promise<void> {
+    const user = await this.authService.getCurrentUser();
+    if (!user) {
+      throw new Error('No hay usuario autenticado');
+    }
+
+    await this.supabaseService.client.from('chat').insert({
+      msg_content: message,
+      user_id: user.id
+    })
+  }
+}
