@@ -31,6 +31,8 @@ export class Hangman implements OnInit, OnDestroy {
   elapsedSeconds = signal(0);
   private timerSub?: Subscription;
 
+  finalScore: number = 0;
+
   constructor(
     private hangmanService: HangmanService
   ) { }
@@ -67,6 +69,7 @@ export class Hangman implements OnInit, OnDestroy {
         this.pressedLetters = [];
         this.leftAttempts.set(6);
         this.elapsedSeconds.set(0);
+        this.finalScore = 0;
         this.gameState = 'playing';
         this.startTimer();
       } else {
@@ -102,13 +105,13 @@ export class Hangman implements OnInit, OnDestroy {
     try {
       const realWrongAttempts = 6 - this.leftAttempts();
       const wordLength = this.currentWord()?.secret_word.length || 0;
-      const score = (wordLength * 1000) - (realWrongAttempts * 500) - (this.elapsedSeconds() * 5);
+      this.finalScore = (wordLength * 1000) - (realWrongAttempts * 500) - (this.elapsedSeconds() * 5);
       
       await this.hangmanService.saveHangmanSession(
         this.elapsedSeconds(), 
         this.leftAttempts(),
         this.currentWord()?.id.toString() || '',
-        score
+        this.finalScore
       );
     } catch (error) {
       console.error(error);

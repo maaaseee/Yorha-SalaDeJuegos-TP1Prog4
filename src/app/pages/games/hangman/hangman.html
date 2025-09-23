@@ -54,7 +54,8 @@
     @if (gameState === 'won') {
         <section class="game-end-screen">
             <h1>🎉 ¡Ganaste!</h1>
-            <p>La palabra era "{{ currentWord()?.secret_word }}"</p>
+            <p>La palabra era <strong>"{{ currentWord()?.secret_word }}"</strong></p>
+            <p>Jugaste por <strong>{{formatTime(elapsedSeconds())}}</strong> minutos y sumaste <strong>{{ finalScore }}</strong> puntos</p>
             <button class="restart-button" (click)="startGame()">Jugar de Nuevo</button>
         </section>
     }
