@@ -28,6 +28,10 @@ export class AuthService {
     this.userSubject.next(user ?? null);
   }
 
+  async restoreSession() {
+    await this.supabaseClient.client.auth.refreshSession();
+  }
+
   async getCurrentUser() {
     try {
       const { data } = await this.supabaseClient.client.auth.getUser();

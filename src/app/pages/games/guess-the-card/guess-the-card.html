@@ -1,0 +1,61 @@
+<div class="main-container">
+  <div class="game-container">
+    <!-- Estado del juego -->
+    <div class="game-status">
+      <div class="score">Puntuación: {{ score() }}</div>
+      <div class="message">{{ message() }}</div>
+    </div>
+
+    <!-- Área de juego -->
+  <div class="game-area">
+    <!-- Carta actual -->
+    @if (currentCard()) {
+        <div class="card current-card">
+            <img [src]="currentCard()?.imageUrl"
+                [alt]="'Card of ' + currentCard()?.suit"
+                (load)="onCurrentImageLoaded()">
+            @if (isLoadingCurrent()) {
+                <div class="spinner-overlay">
+                    <div class="spinner"></div>
+                </div>
+            }
+        </div>
+    }
+
+    <!-- Carta siguiente (oculta hasta que se adivine) -->
+    @if (nextCard() && !isGameOver()) {
+      <div class="card next-card hidden">
+        <div class="card-back">
+            <img src="/imgs/back_cards.png" alt="dorso" />
+        </div>
+      </div>
+    }
+
+    <!-- Mostrar la carta siguiente cuando el juego termina -->
+    @if (nextCard() && isGameOver()) {
+        <div class="card next-card" *ngIf="nextCard() && isGameOver()">
+            <img [src]="nextCard()!.imageUrl"
+                [alt]="'Card of ' + nextCard()!.suit"
+                (load)="onNextImageLoaded()">
+            @if (isLoadingNext()) {
+                <div class="spinner-overlay">
+                <div class="spinner"></div>
+                </div>
+            }
+        </div>
+    }
+  </div>
+
+  <!-- Controles -->
+  @if (!isGameOver()) {
+    <div class="controls">
+      <button (click)="guessHigher()" [disabled]="isGameOver()">Mayor ▲</button>
+      <button (click)="guessLower()" [disabled]="isGameOver()">Menor ▼</button>
+    </div>
+  }
+
+  <!-- Botón de reinicio -->
+  @if (isGameOver()) {
+    <button class="restart-button" (click)="startGame()">Jugar de nuevo</button>
+  }
+</div>

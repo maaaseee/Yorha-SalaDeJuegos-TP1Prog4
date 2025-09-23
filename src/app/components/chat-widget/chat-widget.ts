@@ -1,5 +1,4 @@
 import { Component, effect, ElementRef, OnDestroy, OnInit, signal, ViewChild } from '@angular/core';
-import ChatMessage from '../../models/chat/ChatMessage';
 import { ChatService } from '../../services/chat/chat-service';
 import { FormsModule } from '@angular/forms';
 import { filter, Subscription } from 'rxjs';
@@ -9,7 +8,7 @@ import { AuthService } from '../../services/user/auth-service';
 
 @Component({
   selector: 'app-chat-widget',
-  imports: [FormsModule, DatePipe, CommonModule],
+  imports: [FormsModule, CommonModule, DatePipe],
   templateUrl: './chat-widget.html',
   styleUrl: './chat-widget.css'
 })

@@ -4,6 +4,7 @@ import { Header } from './components/shared/header/header';
 import { Footer } from './components/shared/footer/footer';
 import { Spinner } from "./components/shared/spinner/spinner";
 import { ChatWidget } from './components/chat-widget/chat-widget';
+import { AuthService } from './services/user/auth-service';
 
 @Component({
   selector: 'app-root',
@@ -12,5 +13,9 @@ import { ChatWidget } from './components/chat-widget/chat-widget';
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('Yorha-SalaDeJuegosTP1');
+  constructor(private authService : AuthService) { }
+
+  async ngOnInit() {
+    await this.authService.restoreSession(); //Synchronize sessionStorage on app init with Supabase session
+  }
 }

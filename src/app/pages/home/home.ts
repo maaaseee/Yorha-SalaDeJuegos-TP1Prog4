@@ -21,13 +21,13 @@ export class Home {
       linkTree: '/games/hangman'
     },
     {
-      title: 'Preguntados',
-      description: 'Responde preguntas de cultura general y demuestra tu conocimiento.',
-      linkTree: ''
+      title: 'Mayor o menor',
+      description: 'Adivina si la siguiente carta es mayor o menor a la actual.',
+      linkTree: '/games/guess-the-card'
     },
     {
-      title: 'Mayor o menor',
-      description: 'El clásico juego de la infancia, contra la IA o un amigo.',
+      title: 'Preguntados',
+      description: 'Responde preguntas de cultura general y demuestra tu conocimiento.',
       linkTree: ''
     },
     {
