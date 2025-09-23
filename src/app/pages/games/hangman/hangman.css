@@ -1,0 +1,291 @@
+.main-container {
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    padding: 1rem;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.hangman-game {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+    max-width: 800px;
+    border: 2px solid var(--color-block);
+    padding: 0.5rem;
+    background-color: var(--color-background);
+    min-height: 70vh;
+}
+
+.keyboard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--color-primary);
+    border-radius: 10px;
+    padding: 6px;
+    width: 100%;
+}
+
+.keyboard-row {
+    display: flex;
+    gap: 0.3rem;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.keyboard-row button {
+    padding: 8px;
+    border: 1px solid var(--color-block);
+    background: var(--color-block);
+    color: var(--color-background);
+    cursor: pointer;
+    font-size: 0.9rem;
+    border-radius: 5px;
+    min-width: 2rem;
+    flex: 0 1 calc(10% - 0.3rem);
+}
+
+.keyboard-row button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.hangman-status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.timer {
+    font-size: 2rem;
+    text-align: center;
+}
+
+.hangman-img {
+    position: relative;
+    width: 150px;
+    height: 150px;
+}
+
+.hangman-img img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    animation: glow-in 0.5s ease-out forwards;
+}
+
+@media (min-width: 768px) {
+    .hangman-status {
+        flex-direction: row;
+        justify-content: space-evenly;
+    }
+
+    .timer {
+        font-size: 2rem;
+        text-align: end;
+    }
+
+
+    .hangman-img {
+        width: 200px;
+        height: 200px;
+    }
+
+    .keyboard-row button {
+        padding: 10px 15px;
+        font-size: 1.1rem;
+    }
+
+    .hangman-game {
+        padding: 2rem;
+        gap: 3rem;
+    }
+
+    .main-container {
+        padding: 2rem;
+    }
+}
+
+@keyframes glow-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hidden-letters {
+    display: flex;
+    gap: 0.3rem;
+    margin: 1rem 0;
+    align-items: flex-end;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 100%;
+    padding: 0 0.5rem;
+}
+
+.hidden-letter {
+    position: relative;
+    width: 1.5rem;
+    height: 2.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.hidden-letter::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    border-bottom: 2px solid var(--color-block);
+}
+
+.hidden-letter .char {
+    position: absolute;
+    bottom: 0.3rem;
+    font-size: 1.5rem;
+    width: 100%;
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .hidden-letters {
+        gap: 0.5rem;
+    }
+
+    .hidden-letter {
+        width: 2rem;
+        height: 3rem;
+    }
+
+    .hidden-letter .char {
+        font-size: 2rem;
+    }
+}
+
+.result {
+  margin-top: 1rem;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+/* Estilos para las pantallas de inicio y fin de juego */
+.game-start-screen,
+.game-end-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border: 2px solid var(--color-block);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    width: 100%;
+    max-width: 800px;
+    min-height: 70vh;
+}
+
+@media (min-width: 768px) {
+    .game-start-screen,
+    .game-end-screen {
+        padding: 3rem;
+    }
+}
+
+.game-start-screen img {
+    width: 200px;
+}
+
+.game-start-screen h1,
+.game-end-screen h1 {
+    font-size: 2.5rem;
+    margin: 0;
+    color: var(--color-primary);
+}
+
+.game-start-screen p,
+.game-end-screen p {
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+/* Estilos para los botones de las pantallas de inicio y fin */
+.start-button,
+.restart-button {
+    font-size: 1.2rem;
+    font-family: monospace;
+    text-transform: uppercase;
+    padding: 12px 20px;
+    color: var(--color-primary);
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    background-color: #b5af96;
+    z-index: 1;
+}
+
+.start-button::before,
+.restart-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-block);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease-in-out;
+    -webkit-transition-duration: 0.2s;
+    -moz-transition-duration: 0.2s;
+    -o-transition-duration: 0.2s;
+    -ms-transition-duration: 0.2s;
+    transition-duration: 0.2s;
+    z-index: -1;
+}
+
+.start-button:hover,
+.restart-button:hover {
+    color: var(--color-background);
+}
+
+.start-button:hover::before,
+.restart-button:hover::before {
+    transform: scaleX(1);
+}
+
+.start-button:disabled {
+    border-color: var(--gray-400);
+    color: var(--gray-400);
+    cursor: not-allowed;
+    background-color: #b5af96;
+    transform: none;
+    box-shadow: none;
+    pointer-events: none;
+}
+
+.game-end-screen h1.won {
+    color: #4CAF50;
+}
+
+.game-end-screen h1.lost {
+    color: #F44336;
+}

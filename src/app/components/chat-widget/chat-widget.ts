@@ -16,9 +16,10 @@ import { AuthService } from '../../services/user/auth-service';
 export class ChatWidget implements OnInit, OnDestroy {
   messages = signal<any[]>([]);
   private subs = new Subscription();
-  isUserAuthenticated = signal(false); // Using a signal
-  currentUserId = signal<string | null>(null); // Using a signal
-  isChatVisible = signal(false); // Using a signal
+  isUserAuthenticated = signal(false);
+  currentUserId = signal<string | null>(null);
+  isChatVisible = signal(false); 
+  isRouteVisible = signal(true);
   newMessage = '';
   
   @ViewChild('messagesEnd') private messagesEnd!: ElementRef;
@@ -39,8 +40,8 @@ export class ChatWidget implements OnInit, OnDestroy {
       this.router.events.pipe(
         filter(event => event instanceof NavigationEnd)
       ).subscribe((event: NavigationEnd) => {
-        const visibleRoutes = ['/', '/about-me'];
-        const isVisible = visibleRoutes.includes(event.urlAfterRedirects);
+        const hiddenRoutes = ['/login', '/register'];
+        this.isRouteVisible.set(!hiddenRoutes.includes(event.urlAfterRedirects));
       })
     );
 

@@ -17,19 +17,23 @@ export class Home {
   games: GameInfo[] = [
     {
       title: 'Ahorcado',
-      description: 'Adivina la palabra oculta. Cada error te acerca a la derrota.'
+      description: 'Adivina la palabra oculta. Cada error te acerca a la derrota.',
+      linkTree: '/games/hangman'
     },
     {
       title: 'Preguntados',
-      description: 'Responde preguntas de cultura general y demuestra tu conocimiento.'
+      description: 'Responde preguntas de cultura general y demuestra tu conocimiento.',
+      linkTree: ''
     },
     {
       title: 'Mayor o menor',
-      description: 'El clásico juego de la infancia, contra la IA o un amigo.'
+      description: 'El clásico juego de la infancia, contra la IA o un amigo.',
+      linkTree: ''
     },
     {
       title: 'Sudoku',
-      description: 'Los números no deben repetirse en la fila o columna'
+      description: 'Los números no deben repetirse en la fila o columna',
+      linkTree: ''
     }
   ];
 

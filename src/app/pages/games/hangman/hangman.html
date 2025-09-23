@@ -1,0 +1,70 @@
+<div class="main-container">
+    @if (gameState === 'ready') {
+        <section class="game-start-screen">
+            <img src="https://lskqkrpkcfgbyjediews.supabase.co/storage/v1/object/public/games_images/stages/ahorcado1.png" alt="">
+            <h1>Juego del Ahorcado</h1>
+            <p>Adivina la palabra secreta antes de que el ahorcado se complete.</p>
+            <button class="start-button" (click)="startGame()" [disabled]="isLoading()">
+                {{ isLoading() ? 'Cargando...' : 'Iniciar Partida' }}
+            </button>
+        </section>
+    }
+
+    <!-- Pantalla de juego (visible solo durante la partida) -->
+    @if (gameState === 'playing') {
+        <section class="hangman-game">
+            <div class="hangman-status">
+                <div class="hangman-img">
+                    @if (images().length > 0) {
+                        @if (currentStageImage(); as stageImage) {
+                            <img [src]="stageImage.stage_img" [alt]="'Ahorcado etapa ' + stageImage.id">
+                        }
+                    }
+                </div>
+                <div>
+                    <div class="timer">
+                        {{ formatTime(elapsedSeconds()) }} s
+                    </div>
+                    <div class="hidden-letters">
+                        @for (letter of displayedWord; track $index) {
+                            <div class="hidden-letter">
+                                <span class="char">{{ letter }}</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="keyboard">
+                @for (row of lettersRows; track $index) {
+                    <div class="keyboard-row">
+                        @for (letter of row; track $index) {
+                            <button
+                                (click)="onLetterClick(letter)"
+                                [disabled]="pressedLetters.includes(letter)">
+                                {{ letter }}
+                            </button>
+                        }
+                    </div>
+                }
+            </div>
+        </section>
+    }
+
+    <!-- Pantalla de fin de juego (victoria) -->
+    @if (gameState === 'won') {
+        <section class="game-end-screen">
+            <h1>🎉 ¡Ganaste!</h1>
+            <p>La palabra era "{{ currentWord()?.secret_word }}"</p>
+            <button class="restart-button" (click)="startGame()">Jugar de Nuevo</button>
+        </section>
+    }
+
+    <!-- Pantalla de fin de juego (derrota) -->
+    @if (gameState === 'lost') {
+        <section class="game-end-screen">
+            <h1>💀 Perdiste.</h1>
+            <p>La palabra era "{{ currentWord()?.secret_word }}"</p>
+            <button class="restart-button" (click)="startGame()">Jugar de Nuevo</button>
+        </section>
+    }
+</div>

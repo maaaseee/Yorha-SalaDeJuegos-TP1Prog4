@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 import { guestGuard } from './guards/auth/guest-guard';
-import { ChatWidget } from './components/chat-widget/chat-widget';
 
 export const routes: Routes = [
     {
@@ -26,8 +25,10 @@ export const routes: Routes = [
         canActivate: [guestGuard]
     },
     {
-        path: "chat",
-        component: ChatWidget
+        path: 'games',
+        loadChildren: () =>
+            import('./pages/games/games-module').then(m => m.GamesModule),
+        title: 'YoRHa Game Room | Juegos'
     },
     {
         path: '**',

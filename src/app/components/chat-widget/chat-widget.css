@@ -50,11 +50,12 @@
   flex-direction: column;
   padding: 0.25rem 0.5rem;
   border-radius: 5px;
-  font-size: 0.9rem;
+  font-size: 1rem;
   background-color: var(--color-background);
   min-width: 50%;
   max-width: 90%;
   word-break: break-all;
+  font-variant-emoji: text;
 }
 
 .message-header {
@@ -64,8 +65,8 @@
 }
 
 .message .time {
-  font-size: 0.65rem;
-  color: #666;
+  font-size: 0.85rem;
+  color: var(--color-primary);
 }
 
 .message-self {

@@ -45,8 +45,10 @@ export class ChatService implements OnDestroy {
         'postgres_changes',
         { event: 'INSERT', schema: 'public', table: 'chat' },
         async (payload: any) => {
-          const messages = await this.bringAllMessages();
-          this.messagesSubject.next(messages);
+          if (payload.new) {
+            const newMessage = await this.bringLastMessage(payload.new.id)
+            this.messagesSubject.next([...this.messagesSubject.getValue(), newMessage]);
+          }
         }
       )
       .subscribe((status: any) => {
@@ -76,6 +78,27 @@ export class ChatService implements OnDestroy {
     }
 
     return data;
+  }
+
+  async bringLastMessage(msgId: number) {
+    const { data, error } = await this.supabaseService.client.from('chat')
+    .select(`
+      id,
+      msg_content,
+      created_at,
+      user:profiles (
+        id,
+        username
+      )
+    `)
+    .eq('id', msgId)
+
+    if (error) {
+      console.error('Error fetching message:', error);
+      return null;
+    }
+
+    return data[0];
   }
 
   async createMessage(message: string): Promise<void> {

@@ -1,5 +1,5 @@
 <div class="game-card">
     <h1>{{ game().title }}</h1>
     <p>{{ game().description }}</p>
-    <button>Jugar</button>
+    <button [routerLink]="game().linkTree">Jugar</button>
 </div>

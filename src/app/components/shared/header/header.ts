@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnDestroy, OnInit, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../services/user/auth-service';
 import { ProfileService } from '../../../services/user/profile-service';
 import { Subscription } from 'rxjs';
@@ -20,7 +20,8 @@ export class Header implements OnInit, OnDestroy {
   constructor(
     private authService: AuthService, 
     private profileService: ProfileService,
-    private loaderService: SpinnerService
+    private loaderService: SpinnerService,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -52,6 +53,7 @@ export class Header implements OnInit, OnDestroy {
   async logout() {
     this.loaderService.start()
     await this.authService.signOut();
+    this.router.navigateByUrl('/');
     this.loaderService.stop();
   }
 
