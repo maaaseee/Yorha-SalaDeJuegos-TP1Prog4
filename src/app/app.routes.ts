@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { guestGuard } from './guards/auth/guest-guard';
+import { authGuard } from './guards/auth/auth-guard';
 
 export const routes: Routes = [
     {
@@ -28,7 +29,8 @@ export const routes: Routes = [
         path: 'games',
         loadChildren: () =>
             import('./pages/games/games-module').then(m => m.GamesModule),
-        title: 'YoRHa Game Room | Juegos'
+        title: 'YoRHa Game Room | Juegos',
+        canActivate: [authGuard]
     },
     {
         path: '**',

@@ -1,11 +1,111 @@
+.main-container {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  padding: 1rem;
+  font-family: 'Montserrat', sans-serif;
+}
+
 .game-container {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 2rem;
-  padding: 2rem;
+  width: 100%;
   max-width: 800px;
-  margin: 0 auto;
+  border: 2px solid var(--color-block);
+  padding: 3rem;
+  background-color: var(--color-background);
+  min-height: 70vh;
+}
+
+/* Estilos para las pantallas de  inicio y fin de juego */
+.game-start-screen,
+.game-end-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border: 2px solid var(--color-block);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  width: 100%;
+  max-width: 800px;
+  min-height: 70vh;
+}
+
+.game-start-screen img {
+  width: 200px;
+}
+
+.game-start-screen h1,
+.game-end-screen h1 {
+  font-size: 2.5rem;
+  margin: 0;
+  color: var(--color-primary);
+}
+
+.game-start-screen p,
+.game-end-screen p {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.final-cards {
+  display: flex;
+  gap: 2rem;
+  margin: 1.5rem 0;
+}
+
+.card-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+}
+
+.card-label {
+  font-size: 1rem;
+  color: var(--color-text);
+}
+
+.final-cards .card {
+  width: 180px;
+  height: 250px;
+  position: relative;
+}
+
+.final-cards .card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+  .game-start-screen,
+  .game-end-screen {
+    padding: 1.5rem;
+  }
+
+  .final-cards {
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .final-cards .card {
+    width: 150px;
+    height: 200px;
+    margin: 0 auto;
+  }
+
+  .card-label {
+    bottom: -25px;
+    font-size: 0.9rem;
+  }
 }
 
 .game-status {
@@ -33,26 +133,26 @@
 }
 
 .card {
-    position: relative;
-    width: 220px;
-    height: 300px;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease;
+  position: relative;
+  width: 220px;
+  height: 300px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
 }
 
 .card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .card-back img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.7;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.7;
 }
 
 .card.hidden .card-back {
@@ -63,6 +163,7 @@
 
 .controls {
   display: flex;
+  justify-content: center;
   gap: 1rem;
 }
 
@@ -88,6 +189,64 @@
   opacity: 0.5;
   cursor: not-allowed;
   transform: none;
+}
+
+/* Botones de inicio y reinicio */
+.start-button,
+.restart-button {
+  font-size: 1.2rem;
+  font-family: monospace;
+  text-transform: uppercase;
+  padding: 12px 20px;
+  color: var(--color-primary);
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  background-color: #b5af96;
+  z-index: 1;
+}
+
+.start-button::before,
+.restart-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-block);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease-in-out;
+  z-index: -1;
+}
+
+.start-button:hover,
+.restart-button:hover {
+  color: var(--color-background);
+}
+
+.start-button:hover::before,
+.restart-button:hover::before {
+  transform: scaleX(1);
+}
+
+.start-button:disabled {
+  border-color: var(--gray-400);
+  color: var(--gray-400);
+  cursor: not-allowed;
+  background-color: #b5af96;
+  transform: none;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .hangman-game {
+    padding: 0.5rem;
+    gap: 3rem;
+  }
 }
 
 /* Responsive design */

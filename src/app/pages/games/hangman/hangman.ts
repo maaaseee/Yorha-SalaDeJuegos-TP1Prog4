@@ -3,12 +3,12 @@ import { Component, OnDestroy, OnInit, signal } from '@angular/core';
 import { interval, Subscription } from 'rxjs';
 import { HangmanService } from '../../../services/games/hangman/hangman-service';
 import { HangmanWord } from '../../../models/games/hangman/HangmanWord';
-
-type GameState = 'ready' | 'playing' | 'won' | 'lost';
+import { TimerPipe } from '../../../pipes/games/timer-pipe';
+import { GameState } from '../../../models/games/GameState';
 
 @Component({
   selector: 'app-hangman',
-  imports: [CommonModule],
+  imports: [CommonModule, TimerPipe],
   templateUrl: './hangman.html',
   styleUrl: './hangman.css'
 })
@@ -44,23 +44,19 @@ export class Hangman implements OnInit, OnDestroy {
     this.stopTimer();
   }
 
-  async startGame() {
+  async startGame(): Promise<void> {
     if (this.isLoading()) return;
     
     try {
       this.isLoading.set(true);
       this.stopTimer();
-      this.leftAttempts.set(6);
       
       const wordData = await this.hangmanService.getRandomWord();
 
-      // Siempre intentamos cargar las imágenes
       const images = await this.hangmanService.getHangmanImages();
 
       if (images) {
-        // Ordenar las imágenes por id antes de guardarlas
-        const sortedImages = [...images].sort((a, b) => a.id - b.id);
-        this.images.set(sortedImages);
+        this.images.set(images);
       }
       
       if (wordData && wordData.secret_word) {
@@ -89,7 +85,6 @@ export class Hangman implements OnInit, OnDestroy {
 
     this.pressedLetters.push(letter.toUpperCase());
     this.checkLetterOnHiddenWord(letter);
-    console.log(this.images);
 
     if (this.currentWord() && this.displayedWord.join('') === this.currentWord()?.secret_word) {
       this.gameState = 'won';
@@ -103,9 +98,7 @@ export class Hangman implements OnInit, OnDestroy {
 
   async saveSession() {
     try {
-      const realWrongAttempts = 6 - this.leftAttempts();
-      const wordLength = this.currentWord()?.secret_word.length || 0;
-      this.finalScore = (wordLength * 1000) - (realWrongAttempts * 500) - (this.elapsedSeconds() * 5);
+      this.calculateFinalScore();
       
       await this.hangmanService.saveHangmanSession(
         this.elapsedSeconds(), 
@@ -116,6 +109,12 @@ export class Hangman implements OnInit, OnDestroy {
     } catch (error) {
       console.error(error);
     }
+  }
+
+  calculateFinalScore() {
+    const realWrongAttempts = 6 - this.leftAttempts();
+    const wordLength = this.currentWord()?.secret_word.length || 0;
+    this.finalScore = (wordLength * 1000) - (realWrongAttempts * 500) - (this.elapsedSeconds() * 5);
   }
 
   checkLetterOnHiddenWord(chosenLetter: string) {
@@ -148,20 +147,10 @@ export class Hangman implements OnInit, OnDestroy {
     this.timerSub = undefined;
   }
 
-  formatTime(seconds: number): string {
-    const m = Math.floor(seconds / 60).toString().padStart(2, '0');
-    const s = (seconds % 60).toString().padStart(2, '0');
-    return `${m}:${s}`;
-  }
-
   currentStageImage() {
     const wrongAttempts = 6 - this.leftAttempts();
     const images = this.images();
     
-    // Asegurarse de que las imágenes estén ordenadas por id
-    const sortedImages = [...images].sort((a, b) => a.id - b.id);
-    
-    // El índice corresponde a los intentos fallidos (0-6)
-    return sortedImages[wrongAttempts];
+    return images[wrongAttempts];
   }
 }

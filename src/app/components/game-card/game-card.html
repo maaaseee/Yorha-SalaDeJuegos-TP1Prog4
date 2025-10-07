@@ -1,5 +1,7 @@
-<div class="game-card">
+<div class="game-card" [appNotAvailable]="game()">
     <h1>{{ game().title }}</h1>
     <p>{{ game().description }}</p>
-    <button [routerLink]="game().linkTree">Jugar</button>
+    <button [routerLink]="game().linkTree" [disabled]="!game().linkTree">
+        Jugar
+    </button>
 </div>

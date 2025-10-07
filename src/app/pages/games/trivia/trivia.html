@@ -1,0 +1,169 @@
+<div class="main-container">
+
+    @if (gameState === 'ready') {
+        <section class="game-ready-screen">
+            <h1>Elegir Categoría</h1>
+            <div class="categories-list">
+                @for (cat of categories(); track cat.id) {
+                    <button 
+                        class="category-card"
+                        [style.background-image]="'url(' + (cat.category_img ?? defaultImageUrl) + ')'"
+                        (click)="startGame(cat.id)"
+                    >
+                        <span>{{ cat.category_name }}</span>
+                    </button>
+                }
+                <button 
+                    class="category-card" 
+                    [style.background-image]="'url(' + (defaultImageUrl) + ')'"
+                    (click)="startGame(null)"
+                >
+                    <span>General</span>
+                </button>
+            </div>
+            <p class="hint">Podes elegir la categoria 'General' si no sabes cual elegir.</p>
+        </section>
+    }
+
+    @if (gameState === 'playing') {
+        <section class="quiz-game-container">
+            <div class="hud">
+                <div class="hud-left">
+                    <div class="hud-item">
+                        Pregunta #<span [class.number-changed]="questionsAnswered()">{{ questionsAnswered() + 1 }}</span>
+                    </div>
+                </div>
+                <div class="hud-right">
+                    <div class="hud-item">
+                        Vidas: <span [class.number-changed]="lives()">{{ lives() }}</span>
+                    </div>
+                    <div class="hud-item">
+                        Comodines: <span [class.number-changed]="jokers()">{{ jokers() }}</span>
+                    </div>
+                    <div class="hud-item">
+                        Puntaje: <span [class.number-changed]="score()">{{ score() }}</span>
+                    </div>
+                </div>
+            </div>
+
+            @if (question(); as q) {
+                <div class="quiz-content">
+                    <app-trivia-timer
+                        [totalTime]="timePerRound"
+                        (timeUp)="handleTimeUp()"
+                        #quizTimer
+                    ></app-trivia-timer>
+
+                    <h2 class="quiz-question">{{ q.question }}</h2>
+
+                    @if (q.image_url && q.image_url.length > 0) {
+                        <div class="quiz-image">
+                            <img [src]="q.image_url" alt="Imagen de la pregunta">
+                        </div>
+                    }
+
+                    <div class="quiz-options">
+                        @for (option of q.answers; track $index) {
+                            <button
+                                class="quiz-button"
+                                [ngClass]="{
+                                    'correct': selectedAnswer() && option.is_correct,
+                                    'incorrect': selectedAnswer() === option.answer_text && !option.is_correct
+                                }"
+                                (click)="checkAnswer(option)"
+                                [disabled]="selectedAnswer() !== null"
+                            >
+                                {{ option.answer_text }}
+                            </button>
+                        }
+                    </div>
+
+                    @if (showTip()) {
+                        <div class="tip-overlay">
+                            <div class="tip-card">
+                                <h3>Pista</h3>
+                                <p>{{ q.tip }}</p>
+                                <button (click)="showTip.set(false)">Cerrar</button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            
+            <div (click)="useJoker()" class="decorative-image-container">
+                <img src="/imgs/preguntados.png" draggable="false" alt="Pensando" class="decorative-quiz-image">
+            </div>
+
+            @if (showCategoryPrompt()) {
+                <div class="category-prompt">
+                    <div class="category-prompt-check">
+                        <p>¿Querés seguir en la misma categoría?</p>
+                        <div class="prompt-buttons">
+                            <button (click)="continueSameCategory()">Seguir</button>
+                            <button (click)="showCategoryInterstitial()">Cambiar Categoría</button>
+                        </div>
+                    </div>
+                </div>
+            }
+            
+            @if (changingCategoryMode()) {
+                <div class="category-prompt">
+                    <div class="category-prompt-details">
+                        <h2>Elegir Nueva Categoría</h2>
+                        <div class="categories-list">
+                            @for (cat of categories(); track cat.id) {
+                                <button 
+                                    class="category-card"
+                                    [style.background-image]="'url(' + (cat.category_img ?? defaultImageUrl) + ')'"
+                                    (click)="startGame(cat.id)"
+                                >
+                                    <span>{{ cat.category_name }}</span>
+                                </button>
+                            }
+                            <button 
+                                class="category-card" 
+                                [style.background-image]="'url(' + (defaultImageUrl) + ')'"
+                                (click)="startGame(null)"
+                            >
+                                <span>General</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @if (showInterstitial()) {
+                <div class="interstitial-overlay">
+                    <div class="interstitial-card">
+                        <p class="feedback-message" [ngClass]="{'won': feedbackMessage() === '¡Correcto! 🎉', 'lost': feedbackMessage() === 'Incorrecto. 😞'}">
+                            {{ feedbackMessage() }}
+                        </p>
+                        <div class="interstitial-explanation">
+                            <h3>Explicación</h3>
+                            <p>{{ previousExplanation() || 'No hay explicación disponible.' }}</p>
+                            <div class="interstitial-actions">
+                                <button (click)="proceedFromInterstitial()">Continuar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </section>
+    }
+
+    @if (gameState === 'lost') {
+        <section class="game-over">
+            <h1>Se acabaron las vidas</h1>
+            <div class="decorative-image-container">
+                <img src="/imgs/preguntados.png" draggable="false" alt="Pensando" class="decorative-quiz-image">
+            </div>
+            <div>
+                <p>Puntaje final: <strong>{{ score() }}</strong></p>
+                <p>Preguntas contestadas: <strong>{{ questionsAnswered() }}</strong></p>
+                <p>Preguntas acertadas: <strong>{{ correctStreak() }}</strong></p>
+                <p>Tiempo acumulado: <strong>{{ timeAcumulated() | timer}}</strong></p>
+            </div>
+            <button (click)="gameState = 'ready'">Jugar de nuevo</button>
+        </section>
+    }
+</div>

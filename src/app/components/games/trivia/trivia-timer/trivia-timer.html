@@ -1,0 +1,7 @@
+<div class="timer-container" [class.danger]="remainingPercentage() < 25">
+    <div class="timer-bar" 
+        [style.width.%]="remainingPercentage()" 
+        [class.running]="isRunning()">
+    </div>
+    <span class="timer-text">{{ remainingSeconds() }}</span>
+</div>

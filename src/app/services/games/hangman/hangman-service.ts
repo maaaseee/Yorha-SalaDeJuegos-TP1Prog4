@@ -14,7 +14,10 @@ export class HangmanService {
   ) { }
 
   async getHangmanImages() {
-    const { data, error } = await this.supabase.client.from('hangman_stages').select('*');
+    const { data, error } = await this.supabase.client
+      .from('hangman_stages')
+      .select('*')
+      .order('id', { ascending: true });
 
     if (error) throw error;
 

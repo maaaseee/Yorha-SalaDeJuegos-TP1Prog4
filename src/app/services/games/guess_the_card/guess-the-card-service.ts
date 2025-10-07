@@ -51,8 +51,6 @@ export class GuessTheCardService {
       const cards = await this.loadCards();
       this.referenceDeck = [...cards];
       this.refreshActiveDeck();
-      console.log(this.referenceDeck);
-      console.log(this.activeDeck);
       this.currentCard = null;
     } catch (error) {
       console.error('Error loading cards:', error);

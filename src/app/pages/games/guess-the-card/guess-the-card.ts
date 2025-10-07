@@ -2,6 +2,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Card } from '../../../models/games/guess_the_card/Card';
 import { GuessTheCardService } from '../../../services/games/guess_the_card/guess-the-card-service';
+import { GameState } from '../../../models/games/GameState';
 
 @Component({
   selector: 'app-guess-the-card',
@@ -14,8 +15,10 @@ export class GuessTheCard implements OnInit {
   currentCard = signal<Card | null>(null);
   nextCard = signal<Card | null>(null);
   score = signal<number>(0);
-  isGameOver = signal<boolean>(false);
   message = signal<string>('¿La siguiente carta será mayor o menor?');
+  isLoadingGame = signal<boolean>(false);
+
+  gameState: GameState = 'ready';
 
   isLoadingCurrent = signal(true);
   isLoadingNext = signal(true);
@@ -23,11 +26,14 @@ export class GuessTheCard implements OnInit {
   constructor(private cardService: GuessTheCardService) {}
 
   ngOnInit(): void {
-    this.startGame();
   }
 
   async startGame(): Promise<void> {
+    if (this.isLoadingGame()) return;
+
     try {
+      this.isLoadingGame.set(true);
+
       await this.cardService.resetDeck();
       
       const firstCard = this.cardService.drawCard();
@@ -44,16 +50,20 @@ export class GuessTheCard implements OnInit {
       this.nextCard.set(secondCard);
       
       this.score.set(0);
-      this.isGameOver.set(false);
+      this.gameState = 'playing';
+      this.isLoadingGame.set(false);
+      
       this.message.set('¿La siguiente carta será mayor o menor?');
     }
     catch (error) {
       console.error(error);
+    } finally {
+      this.isLoadingGame.set(false);
     }
   }
 
   guessHigher() {
-    if (this.isGameOver()) return;
+    if (this.gameState !== 'playing') return;
 
     const isCorrect = this.nextCard()!.value >= this.currentCard()!.value;
     if (isCorrect) {
@@ -70,7 +80,7 @@ export class GuessTheCard implements OnInit {
   }
 
   guessLower(): void {
-    if (this.isGameOver()) return;
+    if (this.gameState !== 'playing') return;
 
     const isCorrect = this.nextCard()!.value <= this.currentCard()!.value;
     if (isCorrect) {
@@ -88,7 +98,7 @@ export class GuessTheCard implements OnInit {
 
   // Lógica para terminar el juego
   endGame(endMessage: string) {
-    this.isGameOver.set(true);
+    this.gameState = 'lost';
     this.message.set(endMessage + ` Puntuación final: ${this.score()}`);
     this.cardService.saveGameSession(this.score());
   }
@@ -96,4 +106,8 @@ export class GuessTheCard implements OnInit {
   onCurrentImageLoaded() { this.isLoadingCurrent.set(false); }
 
   onNextImageLoaded() { this.isLoadingNext.set(false); }
+
+  checkGameOver(): boolean {
+    return (this.gameState === 'lost');
+  }
 }

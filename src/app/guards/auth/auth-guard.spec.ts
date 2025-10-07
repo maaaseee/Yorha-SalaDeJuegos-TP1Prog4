@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { CanActivateFn } from '@angular/router';
 
-import { authGuard } from './auth-guard-guard';
+import { authGuard } from './auth-guard';
 
 describe('authGuardGuard', () => {
   const executeGuard: CanActivateFn = (...guardParameters) => 

@@ -28,7 +28,7 @@ export class Home {
     {
       title: 'Preguntados',
       description: 'Responde preguntas de cultura general y demuestra tu conocimiento.',
-      linkTree: ''
+      linkTree: '/games/trivia'
     },
     {
       title: 'Sudoku',

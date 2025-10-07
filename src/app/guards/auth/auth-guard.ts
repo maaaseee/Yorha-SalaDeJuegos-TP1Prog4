@@ -9,7 +9,7 @@ export const authGuard: CanActivateFn = async () => {
   const user = await authService.getCurrentUser();
 
    if (!user) {
-    return router.createUrlTree(['/about-me']);
+    return router.createUrlTree(['/login']);
   }
   
   return true;

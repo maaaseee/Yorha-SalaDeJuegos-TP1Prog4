@@ -1,0 +1,60 @@
+:host {
+    display: flex; /* ESTO HACE QUE EL HOST OCUPE TODO EL ANCHO DISPONIBLE */
+    width: 100%;
+    justify-content: center;
+}
+
+.timer-container {
+    width: 90%;
+    height: 22px;
+    background-color: var(--color-block);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.timer-bar {
+    height: 100%;
+    background-color: var(--color-primary);
+    transition: width 0.9s linear; /* Transición suave de la barra */
+    transition: background-color 0.3s ease;;
+    transform-origin: left;
+    animation: pulse-primary 1s infinite alternate; 
+}
+
+.timer-bar.running {
+    /* Cuando está corriendo, aseguramos que la transición de ancho esté activa */
+    transition: width 0.9s linear;
+}
+
+/* Clase para cuando el tiempo es crítico (último 25%) */
+.timer-container.danger .timer-bar {
+    background-color: var(--color-error); /* Cambia a rojo */
+    animation: pulse-danger 0.5s infinite alternate; /* Pulso más rápido */
+}
+
+.timer-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: bold;
+    color: var(--color-background);
+    font-family: 'Montserrat', sans-serif;
+    z-index: 10; /* Asegura que el texto esté encima de la barra */
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    user-select: none;
+}
+
+/* Animación de pulso (efecto dramático) */
+@keyframes pulse-primary {
+    from { filter: brightness(1); }
+    to { filter: brightness(1.2); }
+}
+
+@keyframes pulse-danger {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(1.01); }
+}

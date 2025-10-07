@@ -10,7 +10,7 @@ import { BehaviorSubject } from 'rxjs';
 export class ChatService implements OnDestroy {
   private realtime: any = null;
 
-  private messagesSubject = new BehaviorSubject<any[]>([]);
+  private messagesSubject = new BehaviorSubject<ChatMessage[]>([]);
   messages$ = this.messagesSubject.asObservable();
 
   constructor(
@@ -46,8 +46,10 @@ export class ChatService implements OnDestroy {
         { event: 'INSERT', schema: 'public', table: 'chat' },
         async (payload: any) => {
           if (payload.new) {
-            const newMessage = await this.bringLastMessage(payload.new.id)
-            this.messagesSubject.next([...this.messagesSubject.getValue(), newMessage]);
+            const newMessage = await this.bringLastMessage(payload.new.id);
+            if (newMessage) {
+              this.messagesSubject.next([...this.messagesSubject.getValue(), newMessage]);
+            }
           }
         }
       )
@@ -59,7 +61,19 @@ export class ChatService implements OnDestroy {
     }
   }
 
-  async bringAllMessages() {
+  private mapToChatMessage(data: any): ChatMessage {
+    return {
+      id: data.id,
+      msg_content: data.msg_content,
+      created_at: new Date(data.created_at),
+      user: {
+        id: data.user.id,
+        username: data.user.username
+      }
+    };
+  }
+
+  async bringAllMessages(): Promise<ChatMessage[]> {
     const { data, error } = await this.supabaseService.client.from('chat')
     .select(`
       id,
@@ -77,10 +91,10 @@ export class ChatService implements OnDestroy {
       return [];
     }
 
-    return data;
+    return data.map(item => this.mapToChatMessage(item));
   }
 
-  async bringLastMessage(msgId: number) {
+  async bringLastMessage(msgId: number): Promise<ChatMessage | null> {
     const { data, error } = await this.supabaseService.client.from('chat')
     .select(`
       id,
@@ -92,13 +106,14 @@ export class ChatService implements OnDestroy {
       )
     `)
     .eq('id', msgId)
+    .single();
 
     if (error) {
       console.error('Error fetching message:', error);
       return null;
     }
 
-    return data[0];
+    return this.mapToChatMessage(data);
   }
 
   async createMessage(message: string): Promise<void> {

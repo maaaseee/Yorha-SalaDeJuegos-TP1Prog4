@@ -13,10 +13,10 @@
 }
 
 .game-card h1 {
-    text-align: center;
-    font-family: helvetica;
-    font-weight: normal;
-    letter-spacing: 0.2rem;
+  text-align: center;
+  font-family: helvetica;
+  font-weight: normal;
+  letter-spacing: 0.2rem;
 }
 
 .game-card button {
@@ -29,12 +29,11 @@
   color: var(--color-primary);
   border: none;
   cursor: pointer;
-  position: relative; /* Esencial para posicionar el pseudo-elemento */
-  overflow: hidden; /* Oculta cualquier parte del pseudo-elemento que se salga del botón */
-  z-index: 1; /* Asegura que el texto esté por encima del pseudo-elemento */
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
 }
 
-/* El pseudo-elemento que crea el efecto de relleno de color */
 .game-card button::before {
   content: '';
   position: absolute;
@@ -42,23 +41,35 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: var(--color-primary); /* El color con el que se llenará el botón */
-  transform: scaleX(0); /* Estado inicial: el pseudo-elemento no tiene ancho */
-  transform-origin: left; /* El origen de la transformación es el lado izquierdo */
-  transition: transform 0.3s ease-in-out; /* Transición para animar el cambio de ancho */
+  background-color: var(--color-primary); 
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease-in-out;
   -webkit-transition-duration: 0.2s;
   -moz-transition-duration: 0.2s;
   -o-transition-duration: 0.2s;
   -ms-transition-duration: 0.2s;
   transition-duration: 0.2s;
-  z-index: -1; /* Mueve el pseudo-elemento por detrás del texto del botón */
+  z-index: -1;
 }
 
-/* Estado del botón al pasar el cursor (hover) */
 .game-card button:hover {
-  color: var(--color-background); /* Cambia el color del texto para el contraste */
+  color: var(--color-background);
 }
 
 .game-card button:hover::before {
-  transform: scaleX(1); /* Estado final: el pseudo-elemento tiene el 100% de ancho */
+  transform: scaleX(1);
+}
+
+.not-available button {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.not-available button:hover {
+  color: #ccc;
+}
+
+.not-available button:hover::before {
+  transform: none;
 }
