@@ -64,16 +64,15 @@ export class Trivia implements OnInit {
       this.jokers.set(1);
       this.correctStreak.set(0);
       this.timeAcumulated.set(0);
+      this.questionsAnswered.set(0);
     }
 
-    this.questionsAnswered.set(0);
     this.selectedAnswer.set(null);
     this.feedbackMessage.set(null);
 
     if (categoryId !== undefined) this.selectedCategoryId.set(categoryId);
     this.gameState = 'playing';
 
-    this.changingCategoryMode.set(false);
     await this.loadQuestion();
   }
 
@@ -193,7 +192,6 @@ export class Trivia implements OnInit {
     this.showCategoryPrompt.set(false);
 
     if (this.lives() <= 0) {
-      this.questionsAnswered.update(q => q + 1);
       this.gameOver();
       return; 
     }
@@ -218,12 +216,16 @@ export class Trivia implements OnInit {
   }
 
   async saveSession() {
-    await this.triviaService.saveTriviaSession(
-      this.score(),
-      this.questionsAnswered(),
-      this.correctStreak(),
-      this.timeAcumulated()
-    );
+    try {
+      await this.triviaService.saveTriviaSession(
+        this.score(),
+        this.questionsAnswered(),
+        this.correctStreak(),
+        this.timeAcumulated()
+      );
+    } catch (error) {
+      console.error('No se pudo guardar la sesion.', error);
+    }
   }
 }
 

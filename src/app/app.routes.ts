@@ -33,6 +33,12 @@ export const routes: Routes = [
         canActivate: [authGuard]
     },
     {
+        path: 'ranking',
+        loadComponent: () => 
+            import('./pages/ranking/ranking').then(m => m.Ranking),
+        title: 'YoRHa Game Room | Ranking',
+    },
+    {
         path: '**',
         redirectTo: '',
         pathMatch: "full"

@@ -1,0 +1,102 @@
+<div class="sudoku-container">
+    @if (gameState === 'ready') {
+        <section class="screen start-screen">
+            <h2>Sudoku</h2>
+            <p>Completá el tablero sin repetir números.</p>
+            <button class="btn primary" (click)="startGame()"
+            >
+                {{ isLoading() ? 'Cargando...' : 'Comenzar partida' }}
+            </button>
+            <section class="game-info">  
+                <h2>Cómo jugar</h2>  
+                <ul>  
+                    <li>El objetivo es <strong>completar toda la cuadrícula de 9x9</strong> con números del <strong>1 al 9</strong>.</li>  
+                    <li>Cada número debe aparecer <strong>una sola vez</strong> por fila, columna y bloque de 3x3.</li>  
+                    <li>Las celdas que ya tienen números al comenzar el juego son <strong>fijas</strong> y no se pueden modificar.</li>  
+                    <li>Seleccioná una celda vacía y elegí un número del <strong>panel inferior</strong> para colocar tu respuesta.</li>  
+                    <li>Si colocás un número incorrecto, se marcará en <strong>rojo</strong> y se contará como un <strong>error</strong>.</li>  
+                    <li>Podés <strong>borrar</strong> un número con el botón “Borrar” o <strong>rendirte</strong> para revelar la solución.</li>  
+                    <li>El puntaje final se calcula según el <strong>tiempo que tardás</strong> y la <strong>cantidad de errores</strong> cometidos.</li>  
+                </ul>  
+            </section>
+        </section>
+    }
+
+    @if (gameState === 'playing') {
+        <section class="screen game-screen">
+            <div class="game-header">
+                <div class="timer">{{ elapsedTime() | timer }}</div>
+                <div class="mistakes">Errores: {{ mistakes() }}</div>
+            </div>
+
+            <div class="board-container">
+                <div class="sudoku-board" [class.shake]="showShake">
+                    @for (blockRow of [0, 1, 2]; track blockRow) {
+                    <div class="block-row">
+                        @for (blockCol of [0, 1, 2]; track blockCol) {
+                        <div class="block">
+                            @for (rowInBlock of [0, 1, 2]; track rowInBlock) {
+                            <div class="block-row">
+                                @for (colInBlock of [0, 1, 2]; track colInBlock) {
+                                    @let row = blockRow * 3 + rowInBlock;
+                                    @let col = blockCol * 3 + colInBlock;
+                                    @let cell = board()[row][col];
+                                    <div class="cell"
+                                        [class.fixed]="cell.fixed"
+                                        [class.selected]="selectedCell?.row === cell.row && selectedCell?.col === cell.col"
+                                        [class.same-number]="cell.value && cell.value === selectedNumber"
+                                        [class.error]="cell.error"
+                                        [class.affected-area]="cell.affected"
+                                        [class.user-number]="!cell.fixed && cell.value"
+                                        [class.default-number]="cell.fixed && cell.value"
+                                        (click)="selectCell(cell)">
+                                        {{ cell.value || '' }}
+                                    </div>
+                                }
+                            </div>
+                            }
+                        </div>
+                        }
+                    </div>
+                    }
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="number-pad">
+                    @for (num of [1,2,3,4,5,6,7,8,9]; track num) {
+                    <button 
+                        class="number-button"
+                        [class.selected]="selectedNumber === num"
+                        (click)="setNumber(num)">
+                        {{ num }}
+                    </button>
+                    }
+                </div>
+                <div class="action-buttons">
+                    <button class="action-button" (click)="eraseNumber()">Borrar</button>
+                    <button class="action-button surrender" (click)="surrender()">Rendirse</button>
+                </div>
+            </div>
+        </section>
+    }
+
+    @if (gameState === 'won') {
+        <section class="screen end-screen">
+            <h2>🎉 ¡Sudoku completado!</h2>
+            <p>Puntaje final: {{ calculateScore() }}</p>
+            <p>Tiempo total: {{ elapsedTime() | timer }}</p>
+            <button class="btn primary" (click)="restart()">Volver a jugar</button>
+        </section>
+    }
+
+    @if (gameState === 'lost') {
+        <section class="screen end-screen">
+            <h2>😔 Te rendiste</h2>
+            <p>Intentá de nuevo para mejorar tu puntaje.</p>
+            <p>Puntaje final: {{ calculateScore() }}</p>
+            <p>Tiempo total: {{ elapsedTime() | timer }}</p>
+            <button class="btn primary" (click)="restart()">Reintentar</button>
+        </section>
+    }
+</div>

@@ -9,6 +9,7 @@ import { BehaviorSubject } from 'rxjs';
 })
 export class ChatService implements OnDestroy {
   private realtime: any = null;
+  private messageLimit = 25;
 
   private messagesSubject = new BehaviorSubject<ChatMessage[]>([]);
   messages$ = this.messagesSubject.asObservable();
@@ -48,7 +49,7 @@ export class ChatService implements OnDestroy {
           if (payload.new) {
             const newMessage = await this.bringLastMessage(payload.new.id);
             if (newMessage) {
-              this.messagesSubject.next([...this.messagesSubject.getValue(), newMessage]);
+              this.updateChatMessages(newMessage);
             }
           }
         }
@@ -59,6 +60,15 @@ export class ChatService implements OnDestroy {
     } catch (error) {
       console.log("NO SE PUDO REALIZAR LA CONEXION", error);
     }
+  }
+
+  private updateChatMessages(newMessage: ChatMessage) {
+    const currentMessages = this.messagesSubject.getValue();
+    if (currentMessages.length >= this.messageLimit) {
+      currentMessages.shift(); // Elimina el mensaje más antiguo
+    }
+    currentMessages.push(newMessage); // Agrega el nuevo mensaje
+    this.messagesSubject.next(currentMessages); // Actualiza el BehaviorSubject
   }
 
   private mapToChatMessage(data: any): ChatMessage {
@@ -74,25 +84,28 @@ export class ChatService implements OnDestroy {
   }
 
   async bringAllMessages(): Promise<ChatMessage[]> {
-    const { data, error } = await this.supabaseService.client.from('chat')
-    .select(`
-      id,
-      msg_content,
-      created_at,
-      user:profiles (
+    const { data, error } = await this.supabaseService.client
+      .from('chat')
+      .select(`
         id,
-        username
-      )
-    `)
-    .order('created_at', { ascending: true });
+        msg_content,
+        created_at,
+        user:profiles (
+          id,
+          username
+        )
+      `)
+      .order('created_at', { ascending: false }) 
+      .limit(this.messageLimit); // solo 25
 
     if (error) {
       console.error('Error fetching messages:', error);
       return [];
     }
 
-    return data.map(item => this.mapToChatMessage(item));
+    return data.reverse().map(item => this.mapToChatMessage(item));
   }
+
 
   async bringLastMessage(msgId: number): Promise<ChatMessage | null> {
     const { data, error } = await this.supabaseService.client.from('chat')

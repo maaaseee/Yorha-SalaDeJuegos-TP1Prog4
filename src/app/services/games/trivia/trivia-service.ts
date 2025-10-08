@@ -58,24 +58,25 @@ export class TriviaService {
     score: number, 
     questions_answered: number, 
     correct_streak: number, 
-    time_acumulated: number
+    time_accumulated: number
   ) {
     const user = await this.authService.getCurrentUser();
     if (!user) {
       throw new Error('Usuario no autenticado');
     }
 
-    const { data, error } = await this.supabase.client.from('trivia_sessions')
+    const { data, error } = await this.supabase.client.from('game_sessions')
       .insert({
         user_id: user.id,
+        game_id: 3,
         score,
-        questions_answered,
-        correct_streak,
-        time_acumulated
+        extra_data: {
+          correct_streak,
+          questions_answered,
+          time_accumulated
+        }
       });
 
     if (error) throw error;
-
-    return data;
   }
 }

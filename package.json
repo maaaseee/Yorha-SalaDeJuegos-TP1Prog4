@@ -34,6 +34,7 @@
     "@supabase/supabase-js": "^2.57.4",
     "express": "^5.1.0",
     "rxjs": "~7.8.0",
+    "sweetalert2": "^11.24.1",
     "tslib": "^2.3.0"
   },
   "devDependencies": {

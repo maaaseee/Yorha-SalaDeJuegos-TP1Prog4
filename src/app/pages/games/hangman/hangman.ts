@@ -107,7 +107,7 @@ export class Hangman implements OnInit, OnDestroy {
         this.finalScore
       );
     } catch (error) {
-      console.error(error);
+      console.error('No se pudo guardar la sesion.', error);
     }
   }
 

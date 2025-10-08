@@ -29,3 +29,21 @@ body {
   background-image: linear-gradient(to right, #ccc8b1 1px, rgba(204,200,177,0) 1px), linear-gradient(to bottom, #ccc8b1 1px, rgba(204,200,177,0) 1px);
   background-size: 0.5rem 0.5rem;
 }
+
+.my-popup-class {
+  background-color: var(--color-block);
+  color: #fff;
+  font-family: 'Roboto', sans-serif;
+}
+
+.my-confirm-button {
+  background-color: #4caf50 !important;
+  color: white !important;
+  border-radius: 8px;
+}
+
+.my-cancel-button {
+  background-color: #f44336 !important;
+  color: white !important;
+  border-radius: 8px;
+}

@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../services/user/auth-service';
 import { ProfileService } from '../../../services/user/profile-service';
-import { Subscription } from 'rxjs';
+import { firstValueFrom, Subscription } from 'rxjs';
 import { SpinnerService } from '../../../services/loading-service/spinner-service';
+import { ModalService } from '../../../services/modal-service/modal-service';
 
 @Component({
   selector: 'yorha-header',
@@ -16,6 +17,8 @@ export class Header implements OnInit, OnDestroy {
   isMenuOpen = false;
   username = signal('');
   private subs = new Subscription();
+
+  modalService = inject(ModalService);
 
   constructor(
     private authService: AuthService, 
@@ -51,10 +54,27 @@ export class Header implements OnInit, OnDestroy {
   }
 
   async logout() {
-    this.loaderService.start()
-    await this.authService.signOut();
-    this.router.navigateByUrl('/');
-    this.loaderService.stop();
+    const confirmed = await firstValueFrom(
+      this.modalService.confirm(
+        '¿Está seguro que quiere cerrar sesión?',
+        'Atención',
+        'warning',
+        'Cerrar Sesión',
+        'Quedarse',
+        {
+          popup: 'my-popup-class',
+          confirmButton: 'my-confirm-button',
+          cancelButton: 'my-cancel-button'
+        }
+      )
+    );
+
+    if (confirmed) {
+      this.loaderService.start()
+      await this.authService.signOut();
+      this.router.navigateByUrl('/');
+      this.loaderService.stop();
+    }
   }
 
   toggleMenu() {

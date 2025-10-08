@@ -100,7 +100,11 @@ export class GuessTheCard implements OnInit {
   endGame(endMessage: string) {
     this.gameState = 'lost';
     this.message.set(endMessage + ` Puntuación final: ${this.score()}`);
-    this.cardService.saveGameSession(this.score());
+    try {
+      this.cardService.saveGameSession(this.score());
+    } catch (error) {
+      console.error('No se pudo guardar el score.', error);
+    }
   }
 
   onCurrentImageLoaded() { this.isLoadingCurrent.set(false); }

@@ -1,0 +1,78 @@
+<div class="ranking-container">
+    <h1>Rankings</h1>
+
+    <div class="selector">
+        <label>Seleccioná un juego:</label>
+        <div>
+            <button (click)="selectGame(1)" appButtonHover>Ahorcado</button>
+            <button (click)="selectGame(2)" appButtonHover>Mayor o menor</button>
+            <button (click)="selectGame(3)" appButtonHover>Trivia</button>
+            <button (click)="selectGame(4)" appButtonHover>Sudoku</button>
+        </div>
+    </div>
+
+    @if (selectedGameId) {
+        <table class="ranking-table">
+            <thead>
+                <tr>
+                    <th (click)="changeSort('username')">
+                        Usuario
+                        @if (sortField === 'username') {
+                            <span>
+                                {{ sortDirection === 'asc' ? '↑' : '↓' }}
+                            </span>
+                        }
+                    </th>
+                    <th (click)="changeSort('score')">
+                        Puntaje
+                        @if (sortField === 'score') {
+                            <span>
+                                {{ sortDirection === 'asc' ? '↑' : '↓' }}
+                            </span>
+                        }
+                    </th>
+                    <th (click)="changeSort('created_at')">
+                        Fecha
+                        @if (sortField === 'created_at') {
+                            <span>
+                                {{ sortDirection === 'asc' ? '↑' : '↓' }}
+                            </span>
+                        }
+                    </th>
+                    @for (col of getExtraColumns(); track $index) {
+                        <th (click)="changeSort(col)">
+                            {{ columnLabels[col] || col }}
+                            @if (sortField === col) {
+                                <span>
+                                    {{ sortDirection === 'asc' ? '↑' : '↓' }}
+                                </span>
+                            }
+                        </th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @for (game of paginatedGames; track $index) {
+                    <tr>
+                        <td><strong>{{ game.username }}</strong></td>
+                        <td>{{ game.score }}</td>
+                        <td>{{ game.created_at | chatDate }}</td>
+                        @for (col of getExtraColumns(); track $index) {
+                            <td>{{ game.extra_data?.[col] ?? '-' }}</td>
+                        }
+                    </tr>
+                } @empty {
+                    <h1>No se pudieron cargar los registros del ranking</h1>
+                }
+            </tbody>
+        </table>
+    }
+
+    @if (selectedGameId) {
+        <div class="pagination">
+            <button (click)="prevPage()" appButtonHover [disabled]="currentPage === 1">Anterior</button>
+            <span>Página {{ currentPage }}</span>
+            <button (click)="nextPage()" appButtonHover [disabled]="currentPage * itemsPerPage >= filteredGames.length">Siguiente</button>
+        </div>
+    }
+</div>

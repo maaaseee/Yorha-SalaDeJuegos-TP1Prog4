@@ -5,10 +5,11 @@ import { filter, Subscription } from 'rxjs';
 import { NavigationEnd, Router } from '@angular/router';
 import { CommonModule, DatePipe } from '@angular/common';
 import { AuthService } from '../../services/user/auth-service';
+import { ChatDatePipe } from '../../pipes/chat-date-pipe';
 
 @Component({
   selector: 'app-chat-widget',
-  imports: [FormsModule, CommonModule, DatePipe],
+  imports: [FormsModule, CommonModule, ChatDatePipe],
   templateUrl: './chat-widget.html',
   styleUrl: './chat-widget.css'
 })

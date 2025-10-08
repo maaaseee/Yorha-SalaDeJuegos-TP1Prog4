@@ -33,7 +33,7 @@ export class Home {
     {
       title: 'Sudoku',
       description: 'Los números no deben repetirse en la fila o columna',
-      linkTree: ''
+      linkTree: '/games/sudoku'
     }
   ];
 

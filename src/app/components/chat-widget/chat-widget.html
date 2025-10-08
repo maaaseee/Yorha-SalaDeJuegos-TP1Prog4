@@ -12,7 +12,7 @@
               <div class="message" [ngClass]="msg.user?.id === currentUserId() ? 'message-self' : 'message-other'">
                   <div class="message-header">
                     <strong>{{ msg.user?.username || 'Invitado' }}</strong>
-                    <p class="time">{{ msg.created_at | date:"dd/MM/yyyy, hh:mm a" }}</p>
+                    <p class="time">{{ msg.created_at | chatDate }}</p>
                   </div>
                   <p>{{ msg.msg_content }}</p>
               </div>
@@ -32,7 +32,7 @@
 
         <button
           (click)="sendMessage()"
-          [disabled]="!isUserAuthenticated() || newMessage.length === 0">
+          [disabled]="!isUserAuthenticated() || newMessage.length === 0 || newMessage.length > 250">
           <i class="fa-solid fa-paper-plane"></i>
         </button>
       </div>

@@ -120,7 +120,8 @@ export class GuessTheCardService {
     const { error } = await this.supabase.client.from('guess_the_card_sessions')
       .insert({
         user_id: user.id,
-        total_guesses
+        game_id: 2,
+        score: total_guesses
       });
 
     if (error) throw error;
